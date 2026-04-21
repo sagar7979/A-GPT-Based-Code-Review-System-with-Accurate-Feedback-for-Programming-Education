@@ -1,0 +1,2 @@
+class SomeEnum:
+         # TODO: Consider using the return type of `Enum._generate_next_value_` here?

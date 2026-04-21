@@ -1,0 +1,30 @@
+class SheetView(SheetCoordinateSystem, SheetLayer, Matrix):
+                          label=self.label, style=self.style,
+                          value=self.value)
+ 
+    @property
+    def xlim(self):
+        l, _, r, _ = self.bounds.lbrt()
+        return (l, r)
+
+
+    @property
+    def ylim(self):
+        _, b, _, t = self.bounds.lbrt()
+        return (b, t)
+
+
+    @property
+    def lbrt(self):
+        if hasattr(self, '_lbrt'):
+            return self._lbrt
+        else:
+            return self.bounds.lbrt()
+
+    @lbrt.setter
+    def lbrt(self, lbrt):
+        self._lbrt = lbrt
+
+ 
+     def _coord2matrix(self, coord):
+         return self.sheet2matrixidx(*coord)

@@ -1,0 +1,5 @@
+class IPythonConsole(SpyderPluginWidget):
+     # Signals
+     focus_changed = Signal()
+     edit_goto = Signal((str, int, str), (str, int, str, bool))
+    change_dir = Signal(bool)

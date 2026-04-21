@@ -1,0 +1,9 @@
+async def async_setup(hass, config):
+         DOMAIN, SERVICE_TOGGLE, async_handle_light_service,
+         schema=LIGHT_TOGGLE_SCHEMA)
+ 
+    hass.helpers.intent.async_register(SetColorIntentHandler())
+
+     return True
+ 
+ 

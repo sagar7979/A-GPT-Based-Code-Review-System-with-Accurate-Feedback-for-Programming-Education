@@ -1,0 +1,22 @@
+def concordance(self, right):
+         return global_concordance, sample_vds, variant_vds
+ 
+     @handle_py4j
+    def count(self, genotypes=False):
+        """Returns number of samples, variants and genotypes in this vds as a dictionary with keys
+        ``'nSamples'``, ``'nVariants'``, and ``'nGenotypes'``.
+
+        :param bool genotypes: If True, include number of called
+            genotypes and genotype call rate as keys ``'nCalled'`` and ``'callRate'``, respectively. If the genotype
+            schema does not equal :py:class:`~hail.expr.TGenotype`, the definition of "called" is the genotype cell (``g``) is
+            not missing.
+
+        :rtype: dict
+    def count(self):
+        """Returns number of samples and variants in the dataset.
+        
+        **Examples**
+        
+        >>> samples, variants = vds.count()
+        
+        This is also the fastest way to force evaluation of a Hail pipeline.

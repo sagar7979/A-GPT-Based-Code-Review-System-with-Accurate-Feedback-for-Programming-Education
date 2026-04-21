@@ -1,0 +1,11 @@
+class WebEngineSearch(browsertab.AbstractSearch):
+         _flags: The QWebEnginePage.FindFlags of the last search.
+         _pending_searches: How many searches have been started but not called
+                            back yet.
+
+    Signals:
+        search_match_changed: The currently active search match has changed.
+                              Emits (0, 0) if no search is active.
+     """
+ 
+    search_match_changed = pyqtSignal(int, int)

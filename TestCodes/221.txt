@@ -1,0 +1,6 @@
+def assemble(
+         Schedule,
+         List[Schedule],
+         ScheduleBlock,
+        Union[ScheduleBlock],
+        ScheduleBlock,

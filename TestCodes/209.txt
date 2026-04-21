@@ -1,0 +1,9 @@
+class TestParquet(unittest.TestCase):
+         count=120, row_group_size=20, schema=self.SCHEMA96)
+     orig = self._records_as_arrow(count=120, schema=self.SCHEMA96)
+     expected_result = [
+        pa.Table.from_batches([batch])
+        pa.Table.from_batches([batch], schema=self.SCHEMA96)
+         for batch in orig.to_batches(chunksize=20)
+     ]
+     self._run_parquet_test(file_name, None, None, False, expected_result)

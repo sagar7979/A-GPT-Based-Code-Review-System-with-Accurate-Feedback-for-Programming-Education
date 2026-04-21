@@ -1,0 +1,5 @@
+def extract_event_tags(self, event):
+             tags.append('node_name:%s' % event['source']['host'])
+         if 'kind' in event.get('involvedObject', {}):
+             tags.append('object_type:%s' % event['involvedObject'].get('kind', '').lower())
+        if 'name' in event.get('involvedObject', {}):

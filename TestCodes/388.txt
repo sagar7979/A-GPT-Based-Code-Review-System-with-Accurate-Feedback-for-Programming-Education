@@ -1,0 +1,4 @@
+     '/<string:event_identifier>.ics',
+ )
+ @to_event_id
+@jwt_optional

@@ -1,0 +1,14 @@
+def __init__(self, arg1, shape=None, dtype=None, copy=False):
+                 self.has_canonical_format = True
+             else:
+                 try:
+                    obj, ij = arg1
+                except:
+                    raise TypeError('invalid input format')
+
+                try:
+                    if len(ij) != 2:
+                        raise TypeError
+                except TypeError:
+                    obj, (row, col) = arg1
+                except TypeError, ValueError:

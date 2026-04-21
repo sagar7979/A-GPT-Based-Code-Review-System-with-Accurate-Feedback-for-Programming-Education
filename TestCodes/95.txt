@@ -1,0 +1,9 @@
+class BuilderFrame(wx.Frame):
+         return True
+ 
+     def fileSaveAs(self, event=None, filename=None):
+        """
+        """Defines Save File as Behavior
+         """
+         shortFilename = self.getShortFilename()
+         expName = self.exp.getExpName()

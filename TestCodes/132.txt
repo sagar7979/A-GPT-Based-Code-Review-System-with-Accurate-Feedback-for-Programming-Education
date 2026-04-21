@@ -1,0 +1,8 @@
+public class JdbcIO {
+     @AutoValue.Builder
+     abstract static class Builder<T> {
+       abstract Builder<T> setDataSourceConfiguration(DataSourceConfiguration config);
+      abstract Builder<T> setDataSourceFactory(DataSourceFactory factory);
+       abstract Builder<T> setQuery(ValueProvider<String> query);
+       abstract Builder<T> setStatementPreparator(StatementPreparator statementPreparator);
+       abstract Builder<T> setRowMapper(RowMapper<T> rowMapper);

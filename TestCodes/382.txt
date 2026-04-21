@@ -1,0 +1,21 @@
+public class AvroSink<UserT, DestinationT, OutputT>
+     // Initialized in prepareWrite
+     private @Nullable DataFileWriter<OutputT> dataFileWriter;
+ 
+    private final Class<OutputT> type;
+     private final DynamicAvroDestinations<?, DestinationT, OutputT> dynamicDestinations;
+    private final boolean genericRecords;
+ 
+     public AvroWriter(
+        Class<OutputT> type,
+         WriteOperation<DestinationT, OutputT> writeOperation,
+        DynamicAvroDestinations<?, DestinationT, OutputT> dynamicDestinations,
+        boolean genericRecords) {
+        DynamicAvroDestinations<?, DestinationT, OutputT> dynamicDestinations) {
+       super(writeOperation, MimeTypes.BINARY);
+      this.type = type;
+       this.dynamicDestinations = dynamicDestinations;
+      this.genericRecords = genericRecords;
+     }
+ 
+     @SuppressWarnings("deprecation") // uses internal test functionality.

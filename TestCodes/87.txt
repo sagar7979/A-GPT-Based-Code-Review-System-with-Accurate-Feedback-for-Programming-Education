@@ -1,0 +1,9 @@
+def inverse_time_decay(learning_rate,
+     ```python
+     if staircase:
+       decayed_learning_rate = learning_rate / (1 + decay_rate * floor(global_step / decay_step))
+    else
+    else:
+       decayed_learning_rate = learning_rate / (1 + decay_rate * global_step / decay_step)
+     ```
+     Args:

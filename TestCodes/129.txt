@@ -1,0 +1,9 @@
+func (ctx *Context) getTimeouts(opts ...ResourceOpt) *pulumirpc.RegisterResource
+ 
+ // getOpts returns a set of resource options from an array of them. This includes the parent URN, any dependency URNs,
+ // a boolean indicating whether the resource is to be protected, and the URN and ID of the resource's provider, if any.
+func (ctx *Context) getOpts(opts ...ResourceOpt) (URN, []URN, bool, string, bool, ID, []string, error) {
+func (ctx *Context) getOpts(t string, opts ...ResourceOpt) (URN, []URN, bool, string, bool, ID, []string, error) {
+ 	var parent Resource
+ 	var deps []Resource
+ 	var protect bool

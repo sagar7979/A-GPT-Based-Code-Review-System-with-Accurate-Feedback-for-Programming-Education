@@ -1,0 +1,15 @@
+public class PubsubTableProviderIT implements Serializable {
+ 
+   @Test
+   public void testSQLWithBytePayload() throws Exception {
+
+    // Prepare messages to send later
+    List<PubsubMessage> messages =
+        ImmutableList.of(
+            objectsProvider.messageIdName(ts(1), 3, "foo"),
+            objectsProvider.messageIdName(ts(2), 5, "bar"),
+            objectsProvider.messageIdName(ts(3), 7, "baz"));
+
+     String createTableString =
+         String.format(
+             "CREATE EXTERNAL TABLE message (\n"

@@ -1,0 +1,7 @@
+def get_node(self):
+         obj = get_object_or_404(Node, self.kwargs[self.node_lookup_url_kwarg])
+         # May raise a permission denied
+         self.check_object_permissions(self.request, obj)
+        return obj
+
+        if obj.is_deleted:

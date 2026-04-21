@@ -1,0 +1,10 @@
+def modifications_from_dependencies(spec, context):
+     deptype_and_method = {
+         'build': (('build', 'link', 'test'),
+                   'setup_dependent_build_environment'),
+        'run': (('link', 'run'), 'setup_dependent_run_environment')
+        'run': (('link', 'run'), 'setup_dependent_run_environment'),
+        'test': (('link', 'run', 'test'), 'setup_dependent_run_environment')
+     }
+     deptype, method = deptype_and_method[context]
+ 

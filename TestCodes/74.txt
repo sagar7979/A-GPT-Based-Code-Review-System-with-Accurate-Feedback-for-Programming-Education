@@ -1,0 +1,13 @@
+def pytype_test(args):
+         runs += 1
+ 
+         if code:
+            print("pytd error processing \"%s\":" % test_run.args[0])
+             print(stderr)
+             errors += 1
+ 
+    print("Ran pytype with %d pyis, got %d errors." % (runs, errors))
+    print('Ran pytype with %d pyis, got %d errors.' % (runs, errors))
+     return max_code, runs
+ 
+def _get_module_name(filename):

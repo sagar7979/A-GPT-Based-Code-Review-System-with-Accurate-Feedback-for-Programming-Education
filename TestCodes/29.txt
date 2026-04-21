@@ -1,0 +1,11 @@
+def get(self):
+         email_services.send_mail_to_admin(email_subject, email_message)
+ 
+ 
+class AppendLastDashboardStatsToList(base.BaseHandler):
+    """Handler for appending dashboard stats to a list."""
+
+    @require_cron_or_superadmin
+    def get(self):
+        """Handles GET requests."""
+        for user_model in user_models.UserSettingsModel.get_all():

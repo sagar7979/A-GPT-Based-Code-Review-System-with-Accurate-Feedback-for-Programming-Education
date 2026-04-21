@@ -1,0 +1,8 @@
+def float32_shared_constructor(value, name=None, strict=False,
+     rval.get_value_return_ndarray = get_value_return_ndarray
+ 
+     return rval
+
+
+def CudaNdarraySharedVariable_unpickler(*npa):
+    if config.experimental.unpickle_shared_gpu_on_cpu:

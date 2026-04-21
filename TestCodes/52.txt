@@ -1,0 +1,9 @@
+class PaddleCloudRoleMaker(RoleMakerBase):
+         assert self._worker_endpoints is not None, "can't find PADDLE_TRAINER_ENDPOINTS"
+         self._worker_endpoints = self._worker_endpoints.split(",")
+         self._trainers_num = len(self._worker_endpoints)
+        self._node_num = len(
+            set([x.split(':')[0] for x in self._worker_endpoints]))
+ 
+     def _init_gloo_env(self):
+         def init_gloo_instance(role="trainer"):

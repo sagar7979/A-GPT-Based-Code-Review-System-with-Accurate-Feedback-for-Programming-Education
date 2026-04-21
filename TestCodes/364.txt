@@ -1,0 +1,8 @@
+func (mod *modContext) genConstructorGo(r *schema.Resource, argsOptional bool) [
+ 				Name: argsType,
+ 				Link: docLangHelper.GetDocLinkForResourceType(mod.pkg, modName, argsType),
+ 			},
+			Comment: ctorArgsArgComment,
+ 		},
+ 		{
+ 			Name:         "opts",

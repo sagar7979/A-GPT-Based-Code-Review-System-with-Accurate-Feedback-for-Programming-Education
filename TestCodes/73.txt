@@ -1,0 +1,75 @@
++"""
+Support for Luftdaten sensors.
+
+For more details about this platform, please refer to the documentation at
+https://home-assistant.io/components/sensor.luftdaten/
+"""
+import logging
+from datetime import timedelta
+import json
+import asyncio
+import requests
+import voluptuous as vol
+
+from homeassistant.components.sensor import PLATFORM_SCHEMA
+from homeassistant.const import (CONF_NAME, CONF_RESOURCE, CONF_VERIFY_SSL,
+                                 CONF_MONITORED_CONDITIONS, STATE_UNKNOWN,
+                                 TEMP_CELSIUS)
+from homeassistant.helpers.entity import Entity
+import homeassistant.helpers.config_validation as cv
+
+_LOGGER = logging.getLogger(__name__)
+
+VOLUME_MICROGRAMS_PER_CUBIC_METER = 'µg/m3'
+
+SENSOR_TEMPERATURE = 'temperature'
+SENSOR_HUMIDITY = 'humidity'
+SENSOR_PM10 = 'P1'
+SENSOR_PM2_5 = 'P2'
+
+SENSOR_TYPES = {
+    SENSOR_TEMPERATURE: ['Temperature', TEMP_CELSIUS],
+    SENSOR_HUMIDITY: ['Humidity', '%'],
+    SENSOR_PM10: ['PM10', VOLUME_MICROGRAMS_PER_CUBIC_METER],
+    SENSOR_PM2_5: ['PM2.5', VOLUME_MICROGRAMS_PER_CUBIC_METER]
+}
+
+DEFAULT_NAME = 'Luftdaten Sensor'
+DEFAULT_RESOURCE = 'https://api.luftdaten.info/v1/sensor/'
+DEFAULT_VERIFY_SSL = True
+
+CONF_SENSORID = 'sensorid'
+
+SCAN_INTERVAL = timedelta(minutes=3)
+
+PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend({
+    vol.Required(CONF_SENSORID): cv.positive_int,
+    vol.Required(CONF_MONITORED_CONDITIONS):
+        vol.All(cv.ensure_list, [vol.In(SENSOR_TYPES)]),
+    vol.Optional(CONF_NAME, default=DEFAULT_NAME): cv.string,
+    vol.Optional(CONF_RESOURCE, default=DEFAULT_RESOURCE): cv.string,
+    vol.Optional(CONF_VERIFY_SSL, default=DEFAULT_VERIFY_SSL): cv.boolean
+})
+
+
+@asyncio.coroutine
+def async_setup_platform(hass, config, async_add_devices, discovery_info=None):
+    """Set up the Luftdaten sensor."""
+    name = config.get(CONF_NAME)
+    sensorid = config.get(CONF_SENSORID)
+    verify_ssl = config.get(CONF_VERIFY_SSL)
+
+    resource = config.get(CONF_RESOURCE) + str(sensorid) + '/'
+
+    rest_client = LuftdatenData(resource, verify_ssl)
+    rest_client.update()
+
+    if rest_client.data is None:
+        _LOGGER.error("Unable to fetch Luftdaten data")
+        return False
+
+    devices = []
+    try:
+        for variable in config[CONF_MONITORED_CONDITIONS]:
+            devices.append(LuftdatenSensor(hass, rest_client, name, variable))
+    except KeyError:

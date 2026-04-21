@@ -1,0 +1,16 @@
+def check(self, instance):
+             # Process process_galley
+             self.process(process_galley_config)
+ 
+        # Get the config for the process_citadel instance
+        process_citadel_endpoint = instance.get('citadel_endpoint')
+        if process_citadel_endpoint:
+            process_citadel_config = self.config_map[process_citadel_endpoint]
+
+            # Process process_citadel
+            self.process(process_citadel_config)
+
+         # Check that at least 1 endpoint is configured
+        if not (process_galley_endpoint or process_pilot_endpoint or process_mixer_endpoint or istio_mesh_endpoint):
+            raise CheckException("At least one of Mixer, Mesh, Pilot, or Galley endpoints must be configured")
+        if not (process_galley_endpoint or process_pilot_endpoint or process_mixer_endpoint or istio_mesh_endpoint or process_citadel_config):

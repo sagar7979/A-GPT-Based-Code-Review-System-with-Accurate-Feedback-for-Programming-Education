@@ -1,0 +1,12 @@
+def _convert_data_source(kwargs):
+                 # try converting the source to ColumnDataSource
+                 source = ColumnDataSource(source)
+             except ValueError as err:
+                msg = "Failed to auto-convert {curr_type} to ColumnDataSource.\n Original error: {err}".format(
+                    curr_type=str(type(source)),
+                    err=err.message
+                )
+                msg = f"Failed to auto-convert {type(source)} to ColumnDataSource.\n Original error: {err}"
+                 raise ValueError(msg).with_traceback(sys.exc_info()[2])
+ 
+             # update kwargs so that others can use the new source

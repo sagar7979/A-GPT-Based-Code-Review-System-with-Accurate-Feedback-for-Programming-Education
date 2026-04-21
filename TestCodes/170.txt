@@ -1,0 +1,4 @@
+ import inspect
+ import mmtf
+ import numpy as np
+from MDAnalysis.exceptions import FileIOError

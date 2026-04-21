@@ -1,0 +1,15 @@
+class LocalSGD(Collective):
+     def _transpile_main_program(self):
+         block = self.main_program.global_block()
+         ordered_param_snapshot = []
+        optimize_collective_role = int(OpRole.Optimize) | int(OpRole.Collective)
+        ring_id = -1
+         for idx, op in reversed(list(enumerate(block.ops))):
+             if self._is_update_op(op):
+                 param = block.vars[op.input('Param')[0]]
+                if param.distributed:
+                    continue
+
+                 snapshot = block.create_var(
+                     name=self.snapshot_name(param.name),
+                     shape=param.shape,

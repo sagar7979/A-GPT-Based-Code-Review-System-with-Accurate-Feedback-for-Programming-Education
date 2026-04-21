@@ -1,0 +1,28 @@
+def async_setup(hass, config):
+         update_tasks = []
+         for climate in target_climate:
+             if away_mode:
+                yield from climate.async_turn_away_mode_on()
+                await climate.async_turn_away_mode_on()
+             else:
+                yield from climate.async_turn_away_mode_off()
+                await climate.async_turn_away_mode_off()
+ 
+             if not climate.should_poll:
+                 continue
+             update_tasks.append(climate.async_update_ha_state(True))
+ 
+         if update_tasks:
+            yield from asyncio.wait(update_tasks, loop=hass.loop)
+            await asyncio.wait(update_tasks, loop=hass.loop)
+ 
+     hass.services.async_register(
+         DOMAIN, SERVICE_SET_AWAY_MODE, async_away_mode_set_service,
+         schema=SET_AWAY_MODE_SCHEMA)
+ 
+    @asyncio.coroutine
+    def async_hold_mode_set_service(service):
+    async def async_hold_mode_set_service(service):
+         """Set hold mode on target climate devices."""
+         target_climate = component.async_extract_from_service(service)
+ 

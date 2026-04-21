@@ -1,0 +1,5 @@
+def connect(host=None, port=None, *,
+ 
+ 
+ def connect_read_pipe(pipe, *, limit=_DEFAULT_LIMIT):
+    """Takes a file-like object *pipe* to return a Stream object of the mode

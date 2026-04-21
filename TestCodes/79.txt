@@ -1,0 +1,8 @@
+def _first_key(dictionary):
+ def _get_chosen_title_and_sent(wizard_entry, k_dict):
+     """
+     Return a nicely extracted title and chosen sentence.
+
+     :return: pair (title, sentence)
+     """
+     title_dict = wizard_entry.get('checked_passage', 'none')

@@ -1,0 +1,10 @@
+def sum(a, b, c):
+# Validate the ParamChange
+    print(a+b+c)
+    def avg(a, b, c):
+        print((a+b+c)//3)
+a = int(input())
+b = int(input())
+c = int(input())
+sum(a,b,c)
+avg(a,b,c)

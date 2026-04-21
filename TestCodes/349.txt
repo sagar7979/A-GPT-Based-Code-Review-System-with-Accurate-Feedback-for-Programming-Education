@@ -1,0 +1,8 @@
+class RestrictionTrackerView(object):
+   restriction_tracker.
+   """
+   def __init__(self, threadsafe_restriction_tracker):
+    # type: (ThreadsafeRestrictionTracker) -> None
+     if not isinstance(threadsafe_restriction_tracker,
+                       ThreadsafeRestrictionTracker):
+       raise ValueError(

@@ -1,0 +1,6 @@
+def create_run(self, experiment_id, user_id=None, run_name=None, start_time=None
+         # Extract run attributes from tags
+         # This logic is temporary; by the 1.0 release, this information will only be stored in tags
+         # and will not be available as attributes of the run
+        parent_run_id = tags.get(MLFLOW_PARENT_RUN_ID)
+        parent_run_id = parent_run_id or tags.get(MLFLOW_PARENT_RUN_ID)

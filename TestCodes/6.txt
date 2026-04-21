@@ -1,0 +1,7 @@
+def init():
+     objreg.register('command-history', command_history)
+     save_manager.add_saveable('command-history', command_history.save,
+                               command_history.changed)
+
+
+def init_fprompt():

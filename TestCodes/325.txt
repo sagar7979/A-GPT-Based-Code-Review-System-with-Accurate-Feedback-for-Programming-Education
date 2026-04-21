@@ -1,0 +1,10 @@
+class GoogleTravelTimeSensor(Entity):
+     @property
+     def state(self):
+         """Return the state of the sensor."""
+        if self._matrix is None:
+            return None
+
+         _data = self._matrix['rows'][0]['elements'][0]
+         if 'duration_in_traffic' in _data:
+             return round(_data['duration_in_traffic']['value']/60)

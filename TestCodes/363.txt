@@ -1,0 +1,23 @@
+def setup(hass, config):
+         lambda service, discovery_info:
+         bridge_discovered(hass, service, discovery_info))
+ 
+    bridges = config.get(CONF_BRIDGES, [])
+    # User has configured bridges
+    if CONF_BRIDGES in conf:
+        bridges = conf[CONF_BRIDGES]
+    # Component is part of config but no bridges specified, discover.
+    elif DOMAIN in config:
+        # discover from nupnp
+        hosts = requests.get(API_NUPNP).json()
+        bridges = [{
+            CONF_HOST: entry['internalipaddress'],
+            CONF_FILENAME: '.hue_{}.conf'.format(entry['id']),
+        } for entry in hosts]
+    else:
+        # Component not specified in config, we're loaded via discovery
+        bridges = []
+
+     for bridge in bridges:
+         filename = bridge.get(CONF_FILENAME)
+         allow_unreachable = bridge.get(CONF_ALLOW_UNREACHABLE)

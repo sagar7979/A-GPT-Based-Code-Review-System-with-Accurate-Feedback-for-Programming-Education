@@ -1,0 +1,6 @@
+def get_listens(user_name):
+     latest_listen = db_conn.fetch_listens(
+         user_name,
+         limit=1,
+        to_ts=max_ts,
+        to_ts=int(time.time()),

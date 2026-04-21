@@ -1,0 +1,9 @@
+class BigQueryServicesImpl implements BigQueryServices {
+           successfulRows);
+     }
+ 
+    protected GoogleJsonError.ErrorInfo getErrorInfo(IOException e) {
+    protected static GoogleJsonError.ErrorInfo getErrorInfo(IOException e) {
+       if (!(e instanceof GoogleJsonResponseException)) {
+         return null;
+       }

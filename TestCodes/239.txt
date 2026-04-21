@@ -1,0 +1,108 @@
++""" Reddit dataset for community detection """
+ from __future__ import absolute_import
+ 
+ import scipy.sparse as sp
+ import numpy as np
+import os, sys
+from .utils import download, extract_archive, get_download_dir, _get_dgl_url
+from ..utils import retry_method_with_fix
+import os
+
+from .dgl_dataset import DGLBuiltinDataset
+from .utils import _get_dgl_url, generate_mask_tensor, load_graphs, save_graphs, deprecate_property
+ from ..graph import DGLGraph
+from .. import backend as F
+
+
+class RedditDataset(DGLBuiltinDataset):
+    r""" Reddit dataset for community detection (node classification)
+
+    This is a graph dataset from Reddit posts made in the month of September, 2014.
+    The node label in this case is the community, or “subreddit”, that a post belongs to.
+    The authors sampled 50 large communities and built a post-to-post graph, connecting
+    posts if the same user comments on both. In total this dataset contains 232,965
+    posts with an average degree of 492. We use the first 20 days for training and the
+    remaining days for testing (with 30% used for validation).
+
+    Reference: http://snap.stanford.edu/graphsage/
+
+    Statistics
+    ----------
+    Nodes: 232,965
+    Edges: 114,615,892
+    Node feature size: 602
+    Number of training samples: 153,431
+    Number of validation samples: 23,831
+    Number of test samples: 55,703
+ 
+    Parameters
+    ----------
+    self_loop : bool
+        Whether load dataset with self loop connections. Default: False
+    raw_dir : str
+        Raw file directory to download/contains the input data directory.
+        Default: ~/.dgl/
+    force_reload : bool
+        Whether to reload the dataset. Default: False
+    verbose: bool
+      Whether to print out progress information. Default: True.
+ 
+class RedditDataset(object):
+    def __init__(self, self_loop=False):
+        download_dir = get_download_dir()
+    Returns
+    -------
+    RedditDataset object with two properties:
+        graph: DGLGraph object that contains the graph structure,
+                node labels, node features and masks for train, val, test
+            - ndata['label']: node label
+            - ndata['feat']: node feature
+            - ndata['train_mask']： mask for training node set
+            - ndata['val_mask']: mask for validation node set
+            - ndata['test_mask']: mask for test node set
+        num_classes: int, number of classes for node classification task
+
+    Examples
+    --------
+    >>> data = RedditDataset()
+    >>> g = data.graph
+    >>> num_classes = data.num_classes
+    >>>
+    >>> # get node feature
+    >>> feat = g.ndata['feat']
+    >>>
+    >>> # get data split
+    >>> train_mask = g.ndata['train_mask']
+    >>> val_mask = g.ndata['val_mask']
+    >>> test_mask = g.ndata['test_mask']
+    >>>
+    >>> # get labels
+    >>> label = g.ndata['label']
+    >>>
+    >>> # Train, Validation and Test
+    """
+    def __init__(self, self_loop=False, raw_dir=None, force_reload=False, verbose=False):
+         self_loop_str = ""
+         if self_loop:
+             self_loop_str = "_self_loop"
+        zip_file_path = os.path.join(download_dir, "reddit{}.zip".format(self_loop_str))
+        extract_dir = os.path.join(download_dir, "reddit{}".format(self_loop_str))
+        self._url = _get_dgl_url("dataset/reddit{}.zip".format(self_loop_str))
+        self._zip_file_path = zip_file_path
+        self._extract_dir = extract_dir
+        _url = _get_dgl_url("dataset/reddit{}.zip".format(self_loop_str))
+         self._self_loop_str = self_loop_str
+        self._load()
+
+    def _download(self):
+        download(self._url, path=self._zip_file_path)
+        extract_archive(self._zip_file_path, self._extract_dir)
+        super(RedditDataset, self).__init__(name='reddit{}'.format(self_loop_str),
+                                            url=_url,
+                                            raw_dir=raw_dir,
+                                            force_reload=force_reload,
+                                            verbose=verbose)
+ 
+    @retry_method_with_fix(_download)
+    def _load(self):
+    def process(self, root_path):

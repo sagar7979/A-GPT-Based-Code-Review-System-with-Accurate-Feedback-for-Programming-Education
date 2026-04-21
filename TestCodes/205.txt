@@ -1,0 +1,29 @@
+from sqlalchemy.orm import sessionmaker
+ 
+ from google.cloud.forseti.common.data_access import violation_map as vm
+ from google.cloud.forseti.common.util import logger
+from google.cloud.forseti.common.util import string_formats
+ from google.cloud.forseti.services import db
+ 
+ 
+ LOGGER = logger.get_logger(__name__)
+ 
+
+ # pylint: disable=no-member
+ 
+TIMESTAMP_FORMAT = string_formats.TIMESTAMP_TIMEZONE_NAME
+
+def _get_created_at_timestamp(str_format=TIMESTAMP_FORMAT):
+    """Create a string representation of a timestamp with utcnow().
+
+    Args:
+        str_format (str): The requested format string.
+
+    Returns:
+          str: A timestamp in the classes default timestamp format.
+    """
+    return datetime.utcnow().strftime(str_format)
+
+ def define_violation(dbengine):
+     """Defines table class for violations.
+ 

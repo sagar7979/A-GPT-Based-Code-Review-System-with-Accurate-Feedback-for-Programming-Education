@@ -1,0 +1,8 @@
+echo $PATH"""
+     # Validate the relocation information
+     buildinfo = bindist.read_buildinfo_file(spec.prefix)
+     assert(buildinfo['relocate_textfiles'] == ['dummy.txt'])
+    assert(buildinfo['relocate_links'] == ['link_to_dummy.txt'])
+ 
+     args = parser.parse_args(['list'])
+     buildcache.buildcache(parser, args)

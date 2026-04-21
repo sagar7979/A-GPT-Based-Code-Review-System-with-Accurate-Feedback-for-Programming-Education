@@ -1,0 +1,9 @@
+def geometric_series(nth_term: int, start_term_a: int, common_ratio_r: int) -> l
+     >>> geometric_series(0, 0, 0)
+     []
+     """
+    if "" in (nth_term, start_term_a, common_ratio_r):
+        return ""
+    series = []
+    # raise error if nth_term input is not an int
+    if type(nth_term) != int:

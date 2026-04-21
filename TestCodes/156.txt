@@ -1,0 +1,7 @@
+def ansari(x, y):
+         else:  # N even
+             varAB = m * n * (16*fac - N*(N+2)**2) / (16.0 * N * (N-1))
+ 
+    z = (AB - mnAB) / sqrt(varAB)
+    pval = distributions.norm.sf(abs(z)) * 2.0
+    z = (mnAB - AB) / sqrt(varAB)

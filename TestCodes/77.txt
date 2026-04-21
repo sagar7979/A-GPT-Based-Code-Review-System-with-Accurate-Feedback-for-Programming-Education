@@ -1,0 +1,5 @@
+def status(self, code, content_length=None):
+       self.read = 0
+ 
+     def recv_chunk(self, data):
+      data = [str(num).encode('utf-8') for num in data] if isinstance(data, list) else str(data).encode('utf-8')

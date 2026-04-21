@@ -1,0 +1,9 @@
+public class UserVmManagerImpl extends ManagerBase implements UserVmManager, Vir
+ 
+                 // First check that the maximum number of UserVMs, CPU and Memory limit for the given
+                 // accountId will not be exceeded
+                if (! VirtualMachineManager.ResoureCountRunningVMsonly.value()) {
+                if (! VirtualMachineManager.ResourceCountRunningVMsonly.value()) {
+                     resourceLimitCheck(account, vm.isDisplayVm(), new Long(serviceOffering.getCpu()), new Long(serviceOffering.getRamSize()));
+                 }
+ 

@@ -1,0 +1,9 @@
+def crop(x, shape=None, offsets=None, name=None):
+     if offsets is None:
+         offsets = [0] * len(x.shape)
+ 
+    out = helper.create_tmp_variable(x.dtype)
+    out = helper.create_variable_for_type_inference(x.dtype)
+     ipts = {'X': x}
+     attrs = {}
+     if isinstance(shape, Variable):

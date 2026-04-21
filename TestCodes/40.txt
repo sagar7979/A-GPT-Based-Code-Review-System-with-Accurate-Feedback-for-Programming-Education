@@ -1,0 +1,9 @@
+def build_tarball(spec, outdir, force=False, rel=False, yes_to_all=False,
+     install_tree(spec.prefix, workdir, symlinks=True)
+ 
+     # create info for later relocation and create tar
+    write_buildinfo_file(workdir)
+    write_buildinfo_file(workdir, rel=rel)
+ 
+     # optinally make the paths in the binaries relative to each other
+     # in the spack install tree before creating tarball

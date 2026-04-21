@@ -1,0 +1,8 @@
+class Variable(object):
+         if not isinstance(item, tuple):
+             item = [item]
+ 
+        decrease_axes = []
+         axes = []
+         starts = []
+         ends = []

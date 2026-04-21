@@ -1,0 +1,5 @@
+ class KeyClient(KeyVaultClientBase):
+     """A high-level interface for managing a vault's keys.
+ 
+    :param str vault_url: URL of the vault the client will access
+    :param str vault_url: URL of the vault the client will access. In the Azure Portal, this is the vault's "DNS Name".

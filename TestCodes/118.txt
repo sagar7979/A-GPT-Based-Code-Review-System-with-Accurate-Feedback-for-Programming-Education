@@ -1,0 +1,5 @@
+         'subject': 'Your order for {event_name} has been cancelled ({invoice_id})',
+         'message': (
+             "Hello,"
+            "<br/>your order for {event_name} has been cancelled by the organizer."
+            "<br/>your order for {event_name} has been cancelled."

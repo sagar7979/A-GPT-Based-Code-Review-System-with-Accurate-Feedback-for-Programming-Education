@@ -1,0 +1,5 @@
+def test_setup_py_with_codegen_simple(self):
+                        'org/pantsbuild/example/distance/constants.py',
+                        'org/pantsbuild/example/distance/ttypes.py'])
+ 
+  def test_setup_py_with_codegen_simpl_invalid_run(self):

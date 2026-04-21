@@ -1,0 +1,10 @@
+class CombineValuesDoFn(DoFn):
+         element[0], self.combinefn.extract_output(accumulator, *args,
+                                                   **kwargs))]
+ 
+  def teardown(self):
+    self.combinefn.teardown()
+
+   def default_type_hints(self):
+     hints = self.combinefn.get_type_hints()
+     if hints.input_types:

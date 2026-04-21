@@ -1,0 +1,9 @@
+def _setup_server(hass, config):
+     server = prepare_setup_platform(hass, config, DOMAIN, 'server')
+ 
+     if server is None:
+        _LOGGER.error('Unable to load embedded server.')
+        _LOGGER.error("Unable to load embedded server")
+         return None
+ 
+     success, broker_config = server.start(hass, conf.get(CONF_EMBEDDED))

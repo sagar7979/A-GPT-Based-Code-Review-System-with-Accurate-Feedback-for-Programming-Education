@@ -1,0 +1,8 @@
+func NewDefaultHost(ctx *Context) (Host, error) {
+ 
+ type defaultHost struct {
+ 	ctx             *Context                           // the shared context for this host.
+	config          ConfigSource                       // the source for provider configuration parameters.
+ 	analyzerPlugins map[tokens.QName]*analyzerPlugin   // a cache of analyzer plugins and their processes.
+ 	languagePlugins map[string]*languagePlugin         // a cache of language plugins and their processes.
+ 	resourcePlugins map[tokens.Package]*resourcePlugin // a cache of resource plugins and their processes.

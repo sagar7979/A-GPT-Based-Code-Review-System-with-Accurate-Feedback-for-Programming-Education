@@ -1,0 +1,8 @@
+func newPreviewCmd() *cobra.Command {
+ 	var stack string
+ 	var configArray []string
+ 	var configPath bool
+	var client string
+ 
+ 	// Flags for engine.UpdateOptions.
+ 	var jsonDisplay bool

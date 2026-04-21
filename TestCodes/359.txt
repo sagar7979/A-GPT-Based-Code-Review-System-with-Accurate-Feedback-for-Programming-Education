@@ -1,0 +1,9 @@
+class ServerPlayback:
+ 
+         if not ctx.options.server_replay_ignore_host:
+             key.append(r.host)
+        if not ctx.options.server_replay_ignore_port:
+            key.append(r.port)
+ 
+         filtered = []
+         ignore_params = ctx.options.server_replay_ignore_params or []

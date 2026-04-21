@@ -1,0 +1,36 @@
+class Thermostat(ClimateDevice):
+             return self.thermostat['runtime']['desiredCool'] / 10.0
+         return None
+ 
+    @property
+    def desired_fan_mode(self):
+        """Return the desired fan mode of operation."""
+        return self.thermostat['runtime']['desiredFanMode']
+
+     @property
+     def fan(self):
+        """Return the current fan state."""
+        """Return the current fan status."""
+         if 'fan' in self.thermostat['equipmentStatus']:
+             return STATE_ON
+         return STATE_OFF
+ 
+    @property
+    def current_fan_mode(self):
+        """Return the fan setting."""
+        return self.thermostat['runtime']['desiredFanMode']
+
+     @property
+     def current_hold_mode(self):
+         """Return current hold mode."""
+         mode = self._current_hold_mode
+         return None if mode == AWAY_MODE else mode
+ 
+    @property
+    def fan_list(self):
+        """Return the available fan modes."""
+        return self._fan_list
+
+     @property
+     def _current_hold_mode(self):
+         events = self.thermostat['events']

@@ -1,0 +1,6 @@
+model/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+Dataset/code_review_data.csv
+Thumbs.db

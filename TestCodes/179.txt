@@ -1,0 +1,17 @@
+def _port_delete_flows_state(self, port):
+         ofmsgs.extend(self._port_delete_manager_state(port))
+         return ofmsgs
+ 
+    def _coprocessor_flows(self, port):
+        """Add flows to allow coprocessor to inject or output packets."""
+        ofmsgs = []
+        copro_table = self.dp.tables['copro']
+        vlan_table = self.dp.tables['vlan']
+        ofmsgs.append(vlan_table.flowmod(
+            vlan_table.match(in_port=port.number),
+            priority=self.dp.low_priority,
+            inst=[vlan_table.goto(copro_table)]))
+        # TODO: add additional output port strategies (eg. MPLS)
+        # TODO: support tagged ports with additional VLAN VID ranges.
+        dp_port_numbers = [port.number for port in self.dp.ports.values()]
+        vlan_vid_base = port.coprocessor.get('vlan_vid_base', 0)

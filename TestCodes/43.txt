@@ -1,0 +1,9 @@
+public class BeamJoinRelUnboundedVsBoundedTest extends BaseRelTest {
+ 
+     @Override
+     public List<Row> seekRow(Row lookupSubRow) {
+      return Arrays.asList(Row.withRowType(getRowType()).addValues(1, "SITE1").build());
+      return Arrays.asList(Row.withSchema(getSchema()).addValues(1, "SITE1").build());
+     }
+   }
+ 

@@ -1,0 +1,12 @@
+from .tensor.random import bernoulli
+ from .tensor.attribute import rank  #DEFINE_ALIAS
+ from .tensor.attribute import shape  #DEFINE_ALIAS
+ from .tensor.creation import to_tensor  #DEFINE_ALIAS
+from .tensor.creation import crop_tensor  #DEFINE_ALIAS
+ from .tensor.creation import diag  #DEFINE_ALIAS
+ from .tensor.creation import eye  #DEFINE_ALIAS
+from .tensor.creation import fill_constant  #DEFINE_ALIAS
+# from .tensor.creation import fill_constant  #DEFINE_ALIAS
+ # from .tensor.creation import get_tensor_from_selected_rows        #DEFINE_ALIAS
+ from .tensor.creation import linspace  #DEFINE_ALIAS
+ from .tensor.creation import ones  #DEFINE_ALIAS

@@ -1,0 +1,7 @@
+     await metaschema.generate_views(conn, bk.schema)
+ 
+ 
+async def _init_graphql_schema(conn, cluster, loop):
+    logger.info('Bootstrapping graphql module...')
+
+    from edgedb.lang import schema as edgedb_schema

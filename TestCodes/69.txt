@@ -1,0 +1,11 @@
+def update(self, other):
+ 
+   view = frame_base.wont_implement_method('memory sharing semantics')
+ 
+  @property
+  def str(self):
+    expr = expressions.ComputedExpression(
+        'str',
+        lambda df: df.str, [self._expr],
+        requires_partition_by=partitionings.Nothing(),
+        preserves_partition_by=partitionings.Nothing())

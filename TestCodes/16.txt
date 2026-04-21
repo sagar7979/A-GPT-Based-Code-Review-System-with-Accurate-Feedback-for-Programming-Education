@@ -1,0 +1,5 @@
+def get_normalized_value(self, obj_type, context_params):
+             obj_type).normalize(raw_value)
+ 
+     def validate(self):
+        """Validate the ParamChange object against multiple checks"""

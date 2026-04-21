@@ -1,0 +1,25 @@
+class ReverbNationIE(InfoExtractor):
+             note='Downloading information of song %s' % song_id
+         )
+ 
+        thumbnails = [{
+            'url': api_res.get('image'),
+        }, {
+            'url': api_res.get('thumbnail'),
+            'preference': -2,
+        }]
+
+         return {
+             'id': song_id,
+            'title': api_res.get('name'),
+            'url': api_res.get('url'),
+            'title': api_res['name'],
+            'url': api_res['url'],
+             'uploader': api_res.get('artist', {}).get('name'),
+             'uploader_id': str_or_none(api_res.get('artist', {}).get('id')),
+            'thumbnail': self._proto_relative_url(
+                api_res.get('image', api_res.get('thumbnail'))),
+            'thumbnails': thumbnails,
+             'ext': 'mp3',
+             'vcodec': 'none',
+         }

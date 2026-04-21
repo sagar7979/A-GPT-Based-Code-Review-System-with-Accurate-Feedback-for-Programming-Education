@@ -1,0 +1,30 @@
+class DropboxClient(client.DropboxClient):
+     # and caching.
+ 
+     def metadata(self, path):
+        "Gets metadata for a given path."
+        """Get metadata for a given path."""
+         item = self.cache.get(path)
+         if not item or item.metadata is None or item.expired:
+             try:
+                metadata = super(DropboxClient, self).metadata(path,
+                    include_deleted=False, list=False)
+                metadata = super(
+                    DropboxClient, self).metadata(
+                    path, include_deleted=False, list=False)
+             except rest.ErrorResponse as e:
+                 if e.status == 404:
+                     raise ResourceNotFoundError(path)
+                 raise OperationFailedError(opname='metadata', path=path,
+                                            msg=str(e) )
+                                           msg=str(e))
+             except:
+                raise RemoteConnectionError("Most probable reasons: " + \
+                                            "access token has expired " + \
+                                        "or user credentials are invalid.")
+                raise RemoteConnectionError(
+                    "Most probable reasons: access token has expired or user"
+                    " credentials are invalid.")
+             if metadata.get('is_deleted', False):
+                 raise ResourceNotFoundError(path)
+             item = self.cache[path] = CacheItem(metadata)

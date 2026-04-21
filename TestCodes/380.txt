@@ -1,0 +1,10 @@
+public class ServiceOfferingVO extends DiskOfferingVO implements ServiceOffering
+     @Column(name = "deployment_planner")
+     private String deploymentPlanner = null;
+ 
+    @Column(name = "system_use")
+    private boolean systemUse;
+
+     @Column(name = "dynamic_scaling_enabled")
+     private boolean dynamicScalingEnabled = true;
+ 

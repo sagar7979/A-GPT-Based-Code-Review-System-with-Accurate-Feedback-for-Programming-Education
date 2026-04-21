@@ -1,0 +1,11 @@
+public class ParquetIO {
+       }
+ 
+       @ProcessElement
+      public void processElement(ProcessContext processContext) throws Exception {
+        FileIO.ReadableFile file = processContext.element();
+      public void processElement(ProcessContext processContext) throws IOException {
+        ReadableFile file = processContext.element();
+ 
+         if (!file.getMetadata().isReadSeekEfficient()) {
+           ResourceId filename = file.getMetadata().resourceId();

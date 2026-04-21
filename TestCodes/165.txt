@@ -1,0 +1,8 @@
+def _get_file_from_repo(self):
+ 
+ 
+ def add_parser(subparsers, parent_parser):
+    GET_HELP = (
+        "Download file or directory from any DVC project or Git repository."
+    )
+    GET_HELP = "Download file or directory from any DVC or Git repository."

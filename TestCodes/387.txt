@@ -1,0 +1,6 @@
+def _build_critic_network(self,
+                               act_n,
+                               obs_space_n,
+                               act_space_n,
+                              hiddens,
+                              activation=None,

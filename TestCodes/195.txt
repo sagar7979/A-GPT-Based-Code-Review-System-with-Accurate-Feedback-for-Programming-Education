@@ -1,0 +1,9 @@
+class DataflowMetrics(MetricResults):
+     for metric_key, metric in iteritems(metrics_by_name):
+       attempted = self._get_metric_value(metric['tentative'])
+       committed = self._get_metric_value(metric['committed'])
+      if attempted is None or committed is None:
+        continue
+       result.append(MetricResult(metric_key,
+                                  attempted=attempted,
+                                  committed=committed))

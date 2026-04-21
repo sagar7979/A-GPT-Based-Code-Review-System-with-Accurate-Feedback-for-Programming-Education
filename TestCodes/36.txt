@@ -1,0 +1,9 @@
+class Document:
+             ValueError, if the callback was never added or has already been run or removed
+ 
+         '''
+        self._remove_session_callback(callback_obj)
+        self.callbacks.remove_session_callback(callback_obj)
+ 
+     def replace_with_json(self, json: DocJson) -> None:
+         ''' Overwrite everything in this document with the JSON-encoded

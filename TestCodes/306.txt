@@ -1,0 +1,5 @@
+def _check_jaxlib_version():
+ from jaxlib import xla_client
+ from jaxlib import xla_data_pb2
+ 
+# Workaround for older jaxlib versions. Remove after a jaxlib release.

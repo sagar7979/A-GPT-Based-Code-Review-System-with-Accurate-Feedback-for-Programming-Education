@@ -1,0 +1,5 @@
+def parse_metric_family(self, response):
+             raise UnknownFormatError('Unsupported content-type provided: {}'.format(
+                 response.headers['Content-Type']))
+ 
+    def text_filter_input(self, input_gen):

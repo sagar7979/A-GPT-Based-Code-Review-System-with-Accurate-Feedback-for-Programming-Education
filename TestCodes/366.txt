@@ -1,0 +1,10 @@
+def _real_extract(self, url):
+                 note=u'Confirming after redirect')
+             webpage = self._download_webpage(url, video_id)
+ 
+        video_url = self._search_regex(r"var normal_video_file = '(.*?)';",
+                                       webpage, u'video file URL')
+        try:
+            video_url = self._search_regex(r"var hq_video_file = '(.*?)';",
+                                           webpage, u'video file URL')
+        except RegexNotFoundError:

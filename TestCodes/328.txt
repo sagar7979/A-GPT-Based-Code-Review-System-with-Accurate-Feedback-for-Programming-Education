@@ -1,0 +1,11 @@
+def get_list_with_query(self, list_type: str, start: Optional[int] = None, page_
+         else:
+             new_query = True
+ 
+        if fields:
+            qfield = "fields"
+            if list_type == "persons" or list_type == "branches":
+                qfield = "$" + qfield
+
+            if inline_parameters:
+                url_suffix = f"{url_suffix}&{qfield}={fields}"

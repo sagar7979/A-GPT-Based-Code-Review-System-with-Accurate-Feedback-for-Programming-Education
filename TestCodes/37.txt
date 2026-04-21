@@ -1,0 +1,13 @@
+def initialize(shouldDoRemoteLogging=False):
+ 			except (IOError, WindowsError):
+ 				pass # Probably log does not exist, don't care.
+ 			logHandler = FileHandler(globalVars.appArgs.logFileName, mode="w",encoding="utf-8")
+			logLevel = globalVars.appArgs.logLevel
+			if globalVars.appArgs.debugLogging:
+				logLevel = Logger.DEBUG
+			elif logLevel <= 0:
+				logLevel = Logger.INFO
+			log.setLevel(logLevel)
+ 	else:
+ 		logHandler = RemoteHandler()
+ 		logFormatter = Formatter("%(codepath)s:\n%(message)s")

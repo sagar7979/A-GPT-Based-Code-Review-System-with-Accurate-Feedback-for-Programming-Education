@@ -1,0 +1,15 @@
+func bindProvider(pkgName string, spec ResourceSpec, types *types) (*Resource, e
+ 	return res, nil
+ }
+ 
+func bindResources(specs map[string]ResourceSpec, types *types) ([]*Resource, map[string]*Resource, error) {
+func bindResources(specs map[string]ResourceSpec, types *types,
+	functionTable map[string]*Function) ([]*Resource, map[string]*Resource, error) {
+ 	resourceTable := map[string]*Resource{}
+ 	var resources []*Resource
+ 	for token, spec := range specs {
+		res, err := bindResource(token, spec, types)
+		res, err := bindResource(token, spec, types, functionTable)
+ 		if err != nil {
+ 			return nil, nil, errors.Wrapf(err, "error binding resource %v", token)
+ 		}

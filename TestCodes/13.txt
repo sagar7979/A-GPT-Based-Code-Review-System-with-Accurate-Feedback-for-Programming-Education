@@ -1,0 +1,8 @@
+def setup_platform(hass, config, add_devices, discovery_info=None):
+         # Only add devices that support switching
+         if actor.has_switch:
+             data = FritzDectSwitchData(fritz, actor.actor_id)
+            data.is_online = True
+             add_devices([FritzDectSwitch(hass, data, actor.name)], True)
+ 
+ 

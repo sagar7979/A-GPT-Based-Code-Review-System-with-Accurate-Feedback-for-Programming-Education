@@ -1,0 +1,9 @@
+class HttpStream(layer.Layer):
+             yield SendHttp(ResponseHeaders(self.stream_id, self.flow.response, not content), self.context.client)
+             if content:
+                 yield SendHttp(ResponseData(self.stream_id, content), self.context.client)
+            if self.flow.response.trailers:
+                yield SendHttp(ResponseTrailers(self.stream_id, self.flow.response.trailers, end_stream=True), self.context.client)
+ 
+         yield SendHttp(ResponseEndOfMessage(self.stream_id), self.context.client)
+ 

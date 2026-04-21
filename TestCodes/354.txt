@@ -1,0 +1,23 @@
+class PCO_ChallengeHandshakeAuthenticationProtocol(PCO_Option):
+ 
+ PCO_PROTOCOL_CLASSES = {
+     0x0001: PCO_P_CSCF_IPv6_Address_Request,
+    0x0002: PCO_IM_CN_Subsystem_Signaling_Flag,
+     0x0003: PCO_DNS_Server_IPv6,
+     0x0005: PCO_SOF,
+     0x000a: PCO_IP_Allocation_via_NAS,
+     0x000c: PCO_P_CSCF_IPv4_Address_Request,
+     0x000d: PCO_DNS_Server_IPv4,
+     0x0010: PCO_IPv4_Link_MTU_Request,
+    0x0012: PCO_P_CSCF_Re_selection_Support,
+    0x001a: PCO_PDU_Session_Id,
+    0x0022: PCO_5GSM_Cause_Value,
+    0x0023: PCO_QoS_Rules_With_Support_Indicator,
+    0x0024: PCO_QoS_Flow_Descriptions_With_Support_Indicator,
+    0x001b: PCO_S_Nssai,
+    0x001c: PCO_Qos_Rules,
+    0x001d: PCO_Session_AMBR,
+    0x001f: PCO_QoS_Flow_Descriptions,
+     0x8021: PCO_IPCP,
+     0xc023: PCO_PasswordAuthentificationProtocol,
+     0xc223: PCO_ChallengeHandshakeAuthenticationProtocol,

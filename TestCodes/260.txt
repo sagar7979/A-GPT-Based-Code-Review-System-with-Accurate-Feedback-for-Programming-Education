@@ -1,0 +1,7 @@
+def storeReportInfo(self,
+             path_start = path_ids[0].id if len(path_ids) > 0 else None
+ 
+             source_file = self.session.query(File).get(file_id)
+            source_file_path, source_file_name = ntpath.split(
+                source_file.filepath)
+            _, source_file_name = ntpath.split(source_file.filepath)

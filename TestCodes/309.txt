@@ -1,0 +1,9 @@
+def create_basket_navtrail(uid,
+         if bskid:
+             basket = db.get_public_basket_infos(bskid)
+             if basket:
+                basket_html = """ &gt; <a class="navtrail" href="%s/yourbaskets/display?%s">""" % \
+                basket_html = """ &gt; <a class="navtrail" href="%s/yourbaskets/display?%s">%s</a>""" % \
+                               (CFG_SITE_URL,
+                                'category=' + category + '&amp;ln=' + ln + \
+                                          '#bsk' + str(bskid),

@@ -1,0 +1,6 @@
+def metadata_completeness(self):
+                     if not field.identifier:
+                         continue
+                 filled_fields.append(field)
+        return '{}%'.format(len(filled_fields) * 100 / len(required_fields))
+        return f'{len(filled_fields) * 100 / len(required_fields)}%'

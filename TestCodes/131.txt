@@ -1,0 +1,13 @@
+__all__ = ['Environment',
+            'SubprocessSDKEnvironment', 'RunnerAPIEnvironmentHolder']
+ 
+ 
+def _looks_like_json(config):
+  import re
+  return isinstance(config, (str, bytes)) \
+      and re.match(r'\s*\{.*\}\s*$', config) is not None
+
+
+ class Environment(object):
+   """Abstract base class for environments.
+ 

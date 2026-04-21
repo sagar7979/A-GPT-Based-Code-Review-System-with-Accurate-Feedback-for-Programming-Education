@@ -1,0 +1,7 @@
+def __init__(
+         self._config = provider
+         self._callback_url = hs.config.oidc_callback_url  # type: str
+ 
+        self._oidc_attribute_requirements = (
+            provider.attribute_requirements
+        )  # type: Iterable[SsoAttributeRequirement]

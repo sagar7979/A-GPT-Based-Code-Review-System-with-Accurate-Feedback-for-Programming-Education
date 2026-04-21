@@ -1,0 +1,9 @@
+def boxplot(self, x, notch=False, sym='b+', vert=True, whis=1.5,
+           boxprops : dict or None (default)
+             If provided, will set the plotting style of the boxes
+ 
+          whiskerprops : dict or None (default)
+            If provided, will set the plotting style of the whiskers
+
+          capprops : dict or None (default)
+            If provided, will set the plotting style of the whiskers

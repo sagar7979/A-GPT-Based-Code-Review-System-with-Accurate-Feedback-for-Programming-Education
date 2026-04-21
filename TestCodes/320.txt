@@ -1,0 +1,15 @@
+class SQLATask(sqla.CopyToTable):
+     ]
+     connection_string = CONNECTION_STRING
+     table = "item_property"
+    chunk_size = 1
+ 
+     def requires(self):
+         return BaseTask()
+ 
+ 
+ class TestSQLA(unittest.TestCase):
+    NUM_WORKERS = 1
+ 
+     def _clear_tables(self):
+         meta = sqlalchemy.MetaData()

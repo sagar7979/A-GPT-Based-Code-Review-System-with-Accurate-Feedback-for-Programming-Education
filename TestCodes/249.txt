@@ -1,0 +1,9 @@
+class DependencyCheckReportGeneratorTest(unittest.TestCase):
+       "- group1:artifact1 (1.0.0, 2.0.0)",
+       " - group2:artifact2 [1.0.0 -> 2.0.0]"
+     ]
+    with patch('__builtin__.open', mock_open(read_data=_MOCKED_OWNERS_FILE)):
+    with patch('builtins.open', mock_open(read_data=_MOCKED_OWNERS_FILE)):
+       report = prioritize_dependencies(deps, _SDK_TYPE)
+       self.assertEqual(len(report), 1)
+       self.assertIn('group2:artifact2', report[0])

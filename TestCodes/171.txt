@@ -1,0 +1,11 @@
+def render_json(self, values):
+         self.response.write('%s%s' % (feconf.XSSI_PREFIX, json_output))
+ 
+     def render_downloadable_file(self, values, filename, content_type):
+        """Prepares downloadable content to be sent to the client."""
+        """Prepares downloadable content to be sent to the client.
+
+        Args:
+            values: The key-value pairs to include in the response.
+            filename: The name of the file to be rendered.
+            content_type: The type of file to be rendered.

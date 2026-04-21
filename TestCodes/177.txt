@@ -1,0 +1,13 @@
+def describe_domain(domain_name):
+     return jsonify(result)
+ 
+ 
+@app.route('%s/es/domain/<domain_name>/config' % API_PREFIX, methods=['GET', 'POST'])
+def domain_config(domain_name):
+    config = get_domain_config(domain_name)
+    return jsonify(config)
+
+
+ @app.route('%s/es/domain/<domain_name>' % API_PREFIX, methods=['DELETE'])
+ def delete_domain(domain_name):
+     if domain_name not in ES_DOMAINS:

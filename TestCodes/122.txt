@@ -1,0 +1,9 @@
+public class AvroSource<T> extends BlockBasedSource<T> {
+         getFileOrPatternSpecProvider(),
+         getEmptyMatchTreatment(),
+         getMinBundleSize(),
+        readGenericRecordsWithSchema(schema));
+        readGenericRecordsWithSchema(schema, mode.readerFactory));
+   }
+ 
+   /** Like {@link #withSchema(String)}. */

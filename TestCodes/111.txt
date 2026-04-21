@@ -1,0 +1,13 @@
+class DynamicGraphAdapter(object):
+             final_loss = fluid.layers.sum(losses)
+ 
+         if self._amp_level != "O0":
+            scaled = scaler.scale(final_loss)
+            scaled = self.model._scaler.scale(final_loss)
+             scaled.backward()
+             if update:
+                scaler.minimize(self.model._optimizer, scaled)
+                self.model._scaler.minimize(self.model._optimizer, scaled)
+                 self.model.network.clear_gradients()
+         else:
+             final_loss.backward()

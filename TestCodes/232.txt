@@ -1,0 +1,14 @@
+def topk(input, k, name=None):
+     return values, indices
+ 
+ 
+def edit_distance(input, label, normalized=True, ignored_tokens=None):
+def edit_distance(input,
+                  label,
+                  normalized=True,
+                  ignored_tokens=None,
+                  input_length=None,
+                  label_length=None):
+     """
+     Edit distance operator computes the edit distances between a batch of
+     hypothesis strings and their references. Edit distance, also called

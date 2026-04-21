@@ -1,0 +1,7 @@
+def calculate_radiative_loss_rate(goeslc, force_download=False,
+ 
+     Parameters
+     ----------
+    goeslc : `~sunpy.lightcurve.LightCurve`
+        LightCurve object containing GOES data.  The units of these
+    goeslc : `~sunpy.timeseries.XRSTimeSeries`

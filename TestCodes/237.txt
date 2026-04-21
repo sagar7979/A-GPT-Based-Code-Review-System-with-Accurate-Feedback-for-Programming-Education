@@ -1,0 +1,9 @@
+class Program(object):
+         p._copy_dist_param_info_from(self)
+         return p
+ 
+    def _prune(self, targets):
+    def _prune(self, feeded_var_names, targets):
+         """
+         Prune operators and variables which are not needed to generate
+         :code:`targets`.

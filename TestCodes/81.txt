@@ -1,0 +1,6 @@
+def set_config(context, key, value):
+ @click.argument('site')
+ @click.option('--root-login', default='root')
+ @click.option('--root-password')
+def drop_site(site, root_login='root', root_password=None):
+@click.option('--archive-path')

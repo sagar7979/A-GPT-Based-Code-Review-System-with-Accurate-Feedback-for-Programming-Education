@@ -1,0 +1,32 @@
+def py_func(func, x, out, backward_func=None, skip_vars_in_backward_input=None):
+                 return result
+ 
+             def create_tmp_var(name, dtype, shape):
+                return fluid.default_main_program().current_block().create_var(
+                return paddle.static.default_main_program().current_block().create_var(
+                             name=name, dtype=dtype, shape=shape)
+ 
+             def py_func_demo():
+                start_program = fluid.default_startup_program()
+                main_program = fluid.default_main_program()
+                start_program = paddle.static.default_startup_program()
+                main_program = paddle.static.default_main_program()
+ 
+                 # Input of the forward function
+                x = fluid.data(name='x', shape=[2,3], dtype='int32')
+                y = fluid.data(name='y', shape=[2,3], dtype='int32')
+                x = paddle.static.data(name='x', shape=[2,3], dtype='int32')
+                y = paddle.static.data(name='y', shape=[2,3], dtype='int32')
+ 
+                 # Output of the forward function, name/dtype/shape must be specified
+                 output = create_tmp_var('output','int32', [3,1])
+ 
+                 # Multiple Variable should be passed in the form of tuple(Variale) or list[Variale]
+                fluid.layers.py_func(func=element_wise_add, x=[x,y], out=output)
+                paddle.static.nn.py_func(func=element_wise_add, x=[x,y], out=output)
+ 
+                exe=fluid.Executor(fluid.CPUPlace())
+                exe=paddle.static.Executor(paddle.CPUPlace())
+                 exe.run(start_program)
+ 
+                 # Feed numpy array to main_program

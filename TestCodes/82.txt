@@ -1,0 +1,13 @@
+class PostTrainingQuantization(object):
+                  batch_nums=None,
+                  scope=None,
+                  algo="KL",
+                 quantizable_op_type=[
+                     "conv2d", "depthwise_conv2d", "mul", "pool2d",
+                     "elementwise_add"
+                 ]):
+                 quantizable_op_type=["conv2d", "depthwise_conv2d", "mul"],
+                 is_full_quantize=False):
+         '''
+         The class utilizes post training quantization methon to quantize the 
+         fp32 model. It uses calibrate data to calculate the scale factor of 

@@ -1,0 +1,7 @@
+def add_exp_to_learner_playlist(
+         position_to_be_inserted: int|None. If this is specified the exploration
+             gets inserted at the given position. Otherwise it gets added at the
+             end.
+
+    Returns:
+        bool. It is true if the exploration being added belongs to the completed

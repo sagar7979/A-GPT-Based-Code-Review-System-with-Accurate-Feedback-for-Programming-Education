@@ -1,0 +1,11 @@
+class UniversalMediaPlayer(MediaPlayerDevice):
+         if SERVICE_CLEAR_PLAYLIST in self._cmds:
+             flags |= SUPPORT_CLEAR_PLAYLIST
+ 
+        if SERVICE_REPEAT_SET in self._cmds and \
+                ATTR_MEDIA_REPEAT in self._attrs:
+            flags |= SUPPORT_REPEAT_SET
+
+         if SERVICE_SHUFFLE_SET in self._cmds and \
+                 ATTR_MEDIA_SHUFFLE in self._attrs:
+             flags |= SUPPORT_SHUFFLE_SET

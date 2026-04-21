@@ -1,0 +1,8 @@
+def bfs_nodes_generator(graph, source, reversed=False):
+     -------
+     list of node frontiers
+         Each node frontier is a list, tensor of nodes.
+
+    Examples
+    --------
+    Given a graph:

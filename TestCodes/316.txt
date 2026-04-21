@@ -1,0 +1,36 @@
+public class MongoDbIO {
+ 
+     @Override
+     public void close() {
+      try {
+        if (cursor != null) {
+          cursor.close();
+        }
+      } catch (Exception e) {
+        LOG.warn("Error closing MongoDB cursor", e);
+      if (cursor != null) {
+        cursor.close();
+        cursor = null;
+       }
+      try {
+      if (client != null) {
+         client.close();
+      } catch (Exception e) {
+        LOG.warn("Error closing MongoDB client", e);
+        client = null;
+       }
+     }
+
+    private MongoClient createClient(Read spec) {
+      return new MongoClient(
+          new MongoClientURI(
+              spec.uri(),
+              getOptions(
+                  spec.maxConnectionIdleTime(),
+                  spec.sslEnabled(),
+                  spec.sslInvalidHostNameAllowed(),
+                  spec.ignoreSSLCertificate())));
+    }
+   }
+ 
+   /** A {@link PTransform} to write to a MongoDB database. */

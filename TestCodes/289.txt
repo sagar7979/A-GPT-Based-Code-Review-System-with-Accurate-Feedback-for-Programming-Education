@@ -1,0 +1,5 @@
+def get_indented_name(self, indentation_start_depth=2, html=False):
+         return "{}↳ {}".format(' ' * 4 * display_depth, self.name)
+ 
+     class Meta:
+        unique_together= ('name', 'depth')

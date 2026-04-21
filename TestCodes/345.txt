@@ -1,0 +1,16 @@
+public class ReferenceRunnerJobService extends JobServiceImplBase {
+             .withDescription(String.format("Unknown Job ID %s", request.getJobId()))
+             .asException());
+   }
+
+  @Override
+  public void close() throws Exception {
+    for (PreparingJob preparingJob : ImmutableList.copyOf(unpreparedJobs.values())) {
+      try {
+        preparingJob.close();
+      } catch (Exception e) {
+        LOG.warn("Exception while closing preparing job {}", preparingJob);
+      }
+    }
+  }
+ }

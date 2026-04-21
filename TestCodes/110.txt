@@ -1,0 +1,11 @@
+class QuantizationFreezePass(object):
+             op_name = op_node.name()
+             if op_name in self._fake_quant_op_names:
+                 input_arg_name = op_node.input('X')[0]
+                if hasattr(graph, 'out_node_mapping_table'):
+                    if input_arg_name in graph.out_node_mapping_table.keys():
+                        input_arg_name = graph.out_node_mapping_table[
+                            input_arg_name]
+                 if input_arg_name in persistable_vars:
+                     if self._weight_quantize_type == 'abs_max':
+                         param = self._load_var(input_arg_name)

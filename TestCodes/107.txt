@@ -1,0 +1,8 @@
+public class LibvirtVMDef {
+         private Long _iopsReadRate;
+         private Long _iopsWriteRate;
+         private DiskCacheMode _diskCacheMode;
+        private String _serial;
+         private boolean qemuDriver = true;
+ 
+         public void setDeviceType(DeviceType deviceType) {

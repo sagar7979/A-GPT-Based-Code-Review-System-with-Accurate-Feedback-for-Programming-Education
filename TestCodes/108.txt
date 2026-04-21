@@ -1,0 +1,11 @@
+import java.util.concurrent.atomic.AtomicBoolean;
+ import java.util.concurrent.atomic.AtomicReference;
+ import java.util.stream.Collectors;
+ import javax.annotation.Nullable;
+import org.apache.avro.generic.GenericRecord;
+ import org.apache.beam.sdk.Pipeline.PipelineExecutionException;
+ import org.apache.beam.sdk.PipelineResult;
+import org.apache.beam.sdk.coders.AvroCoder;
+ import org.apache.beam.sdk.coders.BigEndianIntegerCoder;
+ import org.apache.beam.sdk.coders.BigEndianLongCoder;
+ import org.apache.beam.sdk.coders.CoderRegistry;

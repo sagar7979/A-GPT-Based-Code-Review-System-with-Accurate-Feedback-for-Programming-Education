@@ -1,0 +1,7 @@
+def get_service_inspect(self, service_id, skip_missing=False):
+                 return None
+         except APIError as exc:
+             if exc.status_code == 503:
+                self.fail("Cannot inspect service: To inspect service execute module on Swarm Manager")
+            self.fail("Error inspecting swarm service: %s" % exc)
+                self.fail("Cannot inspect ansible.builtin.service: To inspect service execute module on Swarm Manager")

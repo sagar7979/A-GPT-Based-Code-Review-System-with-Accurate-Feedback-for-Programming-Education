@@ -1,0 +1,15 @@
+public class PipelineOptionsFactory {
+           methodNameToAllMethodMap.get(descriptor.getWriteMethod()),
+           annotationPredicates.forMethod);
+ 
+      Iterable<String> settersWithTheAnnotationClassNames =
+          FluentIterable.from(settersWithTheAnnotation)
+          .transform(MethodToDeclaringClassFunction.INSTANCE)
+          .transform(ReflectHelpers.CLASS_NAME);
+      Iterable<String> settersWithTheAnnotationClassNames = settersWithTheAnnotation.stream()
+          .map(MethodToDeclaringClassFunction.INSTANCE::apply)
+          .map(ReflectHelpers.CLASS_NAME::apply)
+          .collect(toList());
+ 
+       if (!settersWithTheAnnotation.isEmpty()) {
+         AnnotatedSetter annotated = new AnnotatedSetter();

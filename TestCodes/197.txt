@@ -1,0 +1,9 @@
+class NameChecker(_BasicChecker):
+ 
+         return regexps, hints
+ 
+    @utils.check_messages("blacklisted-name", "invalid-name")
+    @utils.check_messages("blacklisted-name", "invalid-name", "non-ascii-name")
+     def visit_module(self, node):
+         self._check_name("module", node.name.split(".")[-1], node)
+         self._bad_names = {}

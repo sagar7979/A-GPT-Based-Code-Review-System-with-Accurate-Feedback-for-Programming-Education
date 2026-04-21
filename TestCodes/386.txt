@@ -1,0 +1,11 @@
+def converge(self, idempotent=False, create_instances=True, create_inventory=Tru
+         if self.molecule._state.get('converged'):
+             create_inventory = False
+ 
+        if self.static:
+            create_instances = False
+            create_inventory = False
+
+         if create_instances and not idempotent:
+            self.create()
+            Create(self.args, self.molecule).execute()

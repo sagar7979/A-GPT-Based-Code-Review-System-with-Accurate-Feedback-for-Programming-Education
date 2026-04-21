@@ -1,0 +1,10 @@
+def check_plants(actual):
+ 
+ def check_dofn_params(actual):
+   # pylint: disable=line-too-long
+  # [START dofn_params]
+  dofn_params = '''\
+  dofn_params = '\n'.join('''[START dofn_params]
+ # timestamp
+ type(timestamp) -> <class 'apache_beam.utils.timestamp.Timestamp'>
+ timestamp.micros -> 1584675660000000

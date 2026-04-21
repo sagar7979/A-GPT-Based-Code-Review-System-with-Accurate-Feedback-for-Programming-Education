@@ -1,0 +1,9 @@
+class TorchGeneratorAgent(TorchAgent, ABC):
+             # out of sync! catch up with the other workers
+             self._fake_forward_backward_pass()
+ 
+    def _construct_token_losses(self, labels, model_output):
+    def _construct_label_token_losses(self, labels, model_output):
+         # Get non-aggregated losses
+         scores, _, _ = model_output
+         score_view = scores.reshape(-1, scores.size(-1))

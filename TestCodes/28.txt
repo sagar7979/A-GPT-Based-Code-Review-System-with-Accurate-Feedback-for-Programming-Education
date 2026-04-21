@@ -1,0 +1,10 @@
+def test_renew_with_hook_scripts(context):
+ 
+     assert_cert_count_for_lineage(context.config_dir, certname, 2)
+     assert_hook_execution(context.hook_probe, 'deploy')
+
+
+def test_ocsp_status(context):
+    """Test retrieval of OCSP statuses."""
+    if context.acme_server == 'pebble':
+        pytest.skip('Pebble does not support OCSP status requests.')

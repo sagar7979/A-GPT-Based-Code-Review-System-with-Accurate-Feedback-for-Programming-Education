@@ -1,0 +1,13 @@
+def test_group_show_does_not_show_private_datasets(self):
+                                                  in group['packages']], (
+                 "group_show() should never show private datasets")
+ 
+    def test_package_search_on_resource_name(self):
+        '''
+        package_search() should allow searching on resource name field.
+        '''
+        resource_name = 'resource_abc'
+        package = factories.Resource(name=resource_name)
+
+        search_result = helpers.call_action('package_search',  q='resource_abc')
+        assert(search_result['results'][0]['resources'][0]['name'] == resource_name)

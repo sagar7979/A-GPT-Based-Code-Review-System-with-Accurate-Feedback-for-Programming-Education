@@ -1,0 +1,22 @@
+_OSPF_types = {1: "Hello",
+                5: "LSAck"}
+ 
+ 
+class _NoLLSLenField(LenField):
+    def i2m(self, pkt, x):
+        if x is None:
+            x = self.adjust(len(pkt.payload))
+        if OSPF_LLS_Hdr in pkt:
+            x -= len(pkt[OSPF_LLS_Hdr])
+        return x
+
+ class OSPF_Hdr(Packet):
+     name = "OSPF Header"
+     fields_desc = [
+                     ByteField("version", 2),
+                     ByteEnumField("type", 1, _OSPF_types),
+                    ShortField("len", None),
+                    _NoLLSLenField("len", None, adjust=lambda x: x+24),
+                     IPField("src", "1.1.1.1"),
+                     IPField("area", "0.0.0.0"), # default: backbone
+                     XShortField("chksum", None),

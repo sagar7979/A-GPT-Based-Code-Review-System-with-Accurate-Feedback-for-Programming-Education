@@ -1,0 +1,6 @@
+def node(self, node_id):
+         Returns:
+             node: the node.
+         """
+        return self._id_to_node[node_id]
+        return self._multi_graph.get_node_data(node_id)

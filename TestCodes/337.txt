@@ -1,0 +1,13 @@
+class Encoder(object):
+     between fields (for display)
+     If leftpad is one, then there is a dummy value at element 0
+     of the arrays, and we should start our counting from 1 rather than 0
+
+    @param inarray TODO: document
+    @param outarray TODO: document
+    @param scale TODO: document
+    @param blank TODO: document
+    @param leftpad TODO: document
+     """
+     description = self.getDescription() + [("end", self.getWidth())]
+ 

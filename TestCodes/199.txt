@@ -1,0 +1,38 @@
+class DeferredDataFrame(DeferredDataFrameOrSeries):
+           requires_partition_by=partitionings.Arbitrary(),
+           preserves_partition_by=partitionings.Singleton()))
+ 
+  @property
+  @property  # type: ignore
+  @frame_base.with_docs_from(pd.DataFrame)
+   def loc(self):
+     return _DeferredLoc(self)
+ 
+  @property
+  @property  # type: ignore
+  @frame_base.with_docs_from(pd.DataFrame)
+   def iloc(self):
+    """Position-based indexing with `iloc` is order-sensitive in almost every
+    case. Beam DataFrame users should prefer label-based indexing with `loc`.
+    """
+     return _DeferredILoc(self)
+ 
+  @property
+  @property  # type: ignore
+  @frame_base.with_docs_from(pd.DataFrame)
+   def axes(self):
+     return (self.index, self.columns)
+ 
+  @property
+  @property  # type: ignore
+  @frame_base.with_docs_from(pd.DataFrame)
+   def dtypes(self):
+     return self._expr.proxy().dtypes
+ 
+  @frame_base.with_docs_from(pd.DataFrame)
+   def assign(self, **kwargs):
+    """``value`` must be a ``callable`` or :class:`DeferredSeries`. Other types
+    make this operation order-sensitive."""
+     for name, value in kwargs.items():
+       if not callable(value) and not isinstance(value, DeferredSeries):
+         raise frame_base.WontImplementError(

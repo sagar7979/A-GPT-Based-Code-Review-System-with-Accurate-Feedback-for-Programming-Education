@@ -1,0 +1,18 @@
+class TestLiveStorageMigration(cloudstackTestCase):
+         MigrateRootVolume(self, vm_zone, destinationPool)
+ 
+         compareChecksum(
+            self,
+            self.apiclient,
+	    self.testdata,
+             checksum_random_root_zone,
+             "rootdiskdevice",
+ 	    self.template.id,
+            self.account.name,
+            self.account.domainid,
+            self.service_offering.id,
+            self.zone.id,
+            self.zone.networktype,
+             virt_machine=vm_zone,
+             disk=None,
+         )

@@ -1,0 +1,5 @@
+def post(self):
+         description = self.payload.get('description')
+         linked_topic_ids = self.payload.get('linked_topic_ids')
+         explanation_dict = self.payload.get('explanation_dict')
+        temp_id = self.payload.get('temp_id')

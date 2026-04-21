@@ -1,0 +1,7 @@
+def client_table(self):
+                     client.ResourcesTotalCapacity(i)
+                     for i in range(client.ResourcesTotalLabelLength())
+                 }
+                node_info.append({
+                    "ClientID": ray.utils.binary_to_hex(client.ClientId()),
+                client_id = ray.utils.binary_to_hex(client.ClientId())

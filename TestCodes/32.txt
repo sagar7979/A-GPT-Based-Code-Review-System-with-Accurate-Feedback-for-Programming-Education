@@ -1,0 +1,15 @@
+class UwpOcrDialog(SettingsDialog):
+ 		except ValueError:
+ 			self.languageChoice.Selection = 0
+ 
+	def postInit(self):
+		self.languageChoice.SetFocus()
+
+	def onOk(self, evt):
+	def onSave(self):
+ 		lang = self.languageCodes[self.languageChoice.Selection]
+ 		config.conf["uwpOcr"]["language"] = lang
+		super(UwpOcrDialog, self).onOk(evt)
+ 
+ class DictionaryEntryDialog(wx.Dialog):
+ 	TYPE_LABELS = {

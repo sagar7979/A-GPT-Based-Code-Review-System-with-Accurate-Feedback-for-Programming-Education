@@ -1,0 +1,7 @@
+def testAddArguments(self):
+     event_filters.EventFiltersArgumentsHelper.AddArguments(argument_parser)
+ 
+     output = self._RunArgparseFormatHelp(argument_parser)
+    self.assertEqual(output, self._EXPECTED_OUTPUT)
+
+    if tuple(sys.version_info[0:2]) < (3, 6):

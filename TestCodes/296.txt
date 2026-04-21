@@ -1,0 +1,150 @@
+def _maybe_convert_date(x):
+         x = conv_func(x)
+     return x
+ 
+# helper for cleaning up axes by removing ticks, tick labels, frame, etc.
+def _clean_axis(ax):
+    """Remove ticks, tick labels, and frame from axis"""
+    ax.get_xaxis().set_ticks([])
+    ax.get_yaxis().set_ticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+
+
+def _color_list_to_matrix_and_cmap(color_list, ind, row=True):
+    """
+    For 'heatmap()'
+    This only works for 1-column color lists..
+    TODO: Support multiple color labels on an element in the heatmap
+    """
+    import matplotlib as mpl
+
+    colors = set(color_list)
+    col_to_value = dict((col, i) for i, col in enumerate(colors))
+
+    #     ind = column_dendrogram_distances['leaves']
+    matrix = np.array([col_to_value[col] for col in color_list])[ind]
+    # Is this row-side or column side?
+    if row:
+        new_shape = (len(color_list), 1)
+    else:
+        new_shape = (1, len(color_list))
+    matrix = matrix.reshape(new_shape)
+
+    cmap = mpl.colors.ListedColormap(colors)
+    return matrix, cmap
+
+
+def heatmap(df,
+            title=None,
+            title_fontsize=12,
+            colorbar_label='values',
+            col_side_colors=None,
+            row_side_colors=None,
+            color_scale='linear',
+            cmap=None,
+            row_linkage_method='average',
+            col_linkage_method='average',
+            figsize=None,
+            label_rows=True,
+            label_cols=True,
+            vmin=None,
+            vmax=None,
+            xlabel_fontsize=12,
+            ylabel_fontsize=10,
+            cluster_cols=True,
+            cluster_rows=True,
+            linewidth=0,
+            edgecolor='white',
+            plot_df=None,
+            colorbar_ticklabels_fontsize=10,
+            colorbar_loc="upper left",
+            use_fastcluster=False,
+            metric='euclidean'):
+    """
+    @author Olga Botvinnik olga.botvinnik@gmail.com
+
+    This is liberally borrowed (with permission) from http://bit.ly/1eWcYWc
+    Many thanks to Christopher DeBoever and Mike Lovci for providing heatmap
+    guidance.
+
+
+    :param title_fontsize:
+    :param colorbar_ticklabels_fontsize:
+    :param colorbar_loc: Can be 'upper left' (in the corner), 'right',
+    or 'bottom'
+
+
+    :param df: The dataframe you want to cluster on
+    :param title: Title of the figure
+    :param colorbar_label: What to colorbar (color scale of the heatmap)
+    :param col_side_colors: Label the columns with a color
+    :param row_side_colors: Label the rows with a color
+    :param color_scale: Either 'linear' or 'log'
+    :param cmap: A matplotlib colormap, default is mpl.cm.Blues_r if data is
+    sequential, or mpl.cm.RdBu_r if data is divergent (has both positive and
+    negative numbers)
+    :param figsize: Size of the figure. The default is a function of the
+    dataframe size.
+    :param label_rows: Can be boolean or a list of strings, with exactly the
+    length of the number of rows in df.
+    :param label_cols: Can be boolean or a list of strings, with exactly the
+    length of the number of columns in df.
+    :param col_labels: If True, label with df.columns. If False, unlabeled.
+    Else, this can be an iterable to relabel the columns with labels of your own
+    choosing. This is helpful if you have duplicate column names and pandas
+    won't let you reindex it.
+    :param row_labels: If True, label with df.index. If False, unlabeled.
+    Else, this can be an iterable to relabel the row names with labels of your
+    own choosing. This is helpful if you have duplicate index names and pandas
+    won't let you reindex it.
+    :param xlabel_fontsize: Default 12pt
+    :param ylabel_fontsize: Default 10pt
+    :param cluster_cols: Boolean, whether or not to cluster the columns
+    :param cluster_rows:
+    :param plot_df: The dataframe you want to plot. This can contain NAs and
+    other nasty things.
+        :param row_linkage_method:
+    :param col_linkage_method:
+    :param vmin: Minimum value to plot on heatmap
+    :param vmax: Maximum value to plot on heatmap
+    :param linewidth: Linewidth of lines around heatmap box elements
+    (default 0)
+    :param edgecolor: Color of lines around heatmap box elements (default
+    white)
+    """
+    #@return: fig, row_dendrogram, col_dendrogram
+    #@rtype: matplotlib.figure.Figure, dict, dict
+    #@raise TypeError:
+    import matplotlib.pyplot as plt
+    import matplotlib.gridspec as gridspec
+    import scipy.spatial.distance as distance
+    import scipy.cluster.hierarchy as sch
+    import matplotlib as mpl
+    from collections import Iterable
+
+
+    if (df.shape[0] > 1000 or df.shape[1] > 1000) or use_fastcluster:
+        try:
+            import fastcluster
+            linkage_function = fastcluster.linkage
+        except ImportError:
+            raise warnings.warn('Module "fastcluster" not found. The '
+                                'dataframe '
+                                'provided has '
+                                'shape {}, and one '
+                                'of the dimensions has greater than 1000 '
+                                'variables. Calculating linkage on such a '
+                                'matrix will take a long time with vanilla '
+                                '"scipy.cluster.hierarchy.linkage", and we '
+                                'suggest fastcluster for such large datasets'\
+            .format(df.shape), RuntimeWarning)
+    else:
+        linkage_function = sch.linkage
+
+    almost_black = '#262626'
+    sch.set_link_color_palette([almost_black])
+    if plot_df is None:
+        plot_df = df
+
+    if any(plot_df.index != df.index):

@@ -1,0 +1,9 @@
+def add_suffix(self, suffix, axis):
+         PandasDataframe
+             A new dataframe with the updated labels.
+         """
+        new_labels = self.axes[axis].map(lambda x: str(x) + str(suffix))
+        new_frame = self.copy()
+
+        def new_labels_mapper(x):
+            return str(x) + str(suffix)

@@ -1,0 +1,7 @@
+def save_model(spark_model, path, mlflow_model=Model(), conda_env=None, jars=Non
+     mlflow_model.save(os.path.join(path, "MLmodel"))
+ 
+ 
+def load_model(path, run_id=None, dfs_tmpdir=None):
+def _load_model(model_path, dfs_tmpdir=None):
+    tmp_path = _tmp_path(dfs_tmpdir)

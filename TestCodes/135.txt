@@ -1,0 +1,10 @@
+class PackageBase(with_metaclass(PackageMeta, PackageViewMixin, object)):
+         if not self.spec.concrete:
+             raise ValueError("Can only patch concrete packages.")
+ 
+        if not self.is_code_pkg:
+            raise ValueError("Can only patch package with a URL.")
+
+         # Kick off the stage first.  This creates the stage.
+         self.do_stage()
+ 

@@ -1,0 +1,51 @@
+def check_filter_policy(filter_policy, message_attributes):
+     for criteria in filter_policy:
+         conditions = filter_policy.get(criteria)
+         attribute = message_attributes.get(criteria)
+        if attribute is None:
+            return False
+ 
+        if evaluate_filter_policy_conditions(conditions, attribute, message_attributes, criteria) is False:
+        if (
+            evaluate_filter_policy_conditions(conditions, attribute, message_attributes, criteria)
+            is False
+        ):
+             return False
+ 
+     return True
+ 
+ 
+ def is_raw_message_delivery(susbcriber):
+    return susbcriber.get('RawMessageDelivery') in ('true', True, 'True')
+    return susbcriber.get("RawMessageDelivery") in ("true", True, "True")
+
+
+def store_delivery_log(
+    subscriber: dict, success: bool, message: str, message_id: str, delivery: dict = None
+):
+
+    log_group_name = subscriber.get("TopicArn", "").replace("arn:aws:", "").replace(":", "/")
+    log_stream_name = long_uid()
+    invocation_time = int(time.time() * 1000)
+
+    delivery = not_none_or(delivery, {})
+    delivery["deliveryId"] = (long_uid(),)
+    delivery["destination"] = (subscriber.get("Endpoint", ""),)
+    delivery["dwellTimeMs"] = 200
+    if not success:
+        delivery["attemps"] = 1
+
+    delivery_log = {
+        "notification": {
+            "messageMD5Sum": md5(message),
+            "messageId": message_id,
+            "topicArn": subscriber.get("TopicArn"),
+            "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f%z"),
+        },
+        "delivery": delivery,
+        "status": "SUCCESS" if success else "FAILURE",
+    }
+
+    log_output = json.dumps(json_safe(delivery_log))
+
+    return store_cloudwatch_logs(log_group_name, log_stream_name, log_output, invocation_time)

@@ -1,0 +1,9 @@
+public class UserVmManagerImpl extends ManagerBase implements UserVmManager, Vir
+         if (dc == null) {
+             throw new InvalidParameterValueException("There is no dc with the nic");
+         }
+        if (dc.getNetworkType() == NetworkType.Advanced && network.getGuestType() == Network.GuestType.Isolated) {
+        if (ipaddr != null && dc.getNetworkType() == NetworkType.Advanced && network.getGuestType() == Network.GuestType.Isolated) {
+             try {
+                 ipaddr = _ipAddrMgr.allocateGuestIP(network, ipaddr);
+             } catch (InsufficientAddressCapacityException e) {

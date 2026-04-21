@@ -1,0 +1,6 @@
+def __init__(self, flags_obj):
+   def train(self):
+     """Trains the model."""
+     params, flags_obj, is_train = self.params, self.flags_obj, True
+    # Sets config options.
+    keras_utils.set_config_v2(

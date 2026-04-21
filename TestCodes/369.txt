@@ -1,0 +1,8 @@
+echo "Execution of startup script finished"
+ 
+     # Set ownership for Forseti conf and rules dirs
+     forseti_home=FORSETI_HOME,
+    policy_library_home=POLICY_LIBRARY_HOME,
+ 
+     # Download the Forseti conf and rules.
+     scanner_bucket=SCANNER_BUCKET,

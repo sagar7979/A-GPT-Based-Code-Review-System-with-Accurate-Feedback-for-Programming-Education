@@ -1,0 +1,14 @@
+class ActionRecorder(object):
+         self._inst_recipes_develop.add(reference)
+ 
+     def _add_recipe_action(self, reference, action):
+        assert(isinstance(reference, ConanFileReference))
+         if reference not in self._inst_recipes_actions:
+             self._inst_recipes_actions[reference] = []
+         self._inst_recipes_actions[reference].append(action)
+ 
+     def _add_package_action(self, reference, action):
+        assert(isinstance(reference, PackageReference))
+         if reference not in self._inst_packages_actions:
+             self._inst_packages_actions[reference] = []
+         self._inst_packages_actions[reference].append(action)

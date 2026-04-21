@@ -1,0 +1,13 @@
+public class InMemoryTimerInternals implements TimerInternals {
+         inputWatermarkTime,
+         newInputWatermark);
+     WindowTracing.trace(
+        "TestTimerInternals.advanceInputWatermark: from {} to {}",
+        "InMemoryTimerInternals.advanceInputWatermark: from {} to {}",
+         inputWatermarkTime,
+         newInputWatermark);
+     inputWatermarkTime = newInputWatermark;
+    advanceAndFire(timerCallback, newInputWatermark, TimeDomain.EVENT_TIME);
+   }
+ 
+   /** Advances output watermark to the given value. */

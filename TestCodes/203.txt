@@ -1,0 +1,22 @@
+def build_or_install_bokehjs():
+         sys.argv.remove('--existing-js')
+         return "packaged"
+ 
+    if '--build-js' not in sys.argv and '--install-js' not in sys.argv:
+    is_release = False
+
+    if '--build-js' not in sys.argv and '--build-js-stripped' not in sys.argv and '--install-js' not in sys.argv:
+         jsbuild = jsbuild_prompt()
+ 
+     elif '--build-js' in sys.argv:
+         jsbuild = True
+         sys.argv.remove('--build-js')
+ 
+    elif '--build-js-stripped' in sys.argv:
+        jsbuild = True
+        is_release = True
+        sys.argv.remove('--build-js-stripped')
+
+     # must be "--install-js"
+     else:
+         jsbuild = False

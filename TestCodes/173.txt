@@ -1,0 +1,12 @@
+def restype(residue):
+         # if len(structure) > 1 :
+         #     id = ("Model%s|" % str(model.id)) + id
+ 
+        record = SeqRecord(
+            Seq("".join(res_out), generic_protein), id=record_id, description=record_id
+        yield SeqRecord(
+            Seq("".join(res_out)),
+            id=record_id,
+            description=record_id,
+            annotations={
+                "molecule_type": "protein",

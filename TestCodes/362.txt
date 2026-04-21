@@ -1,0 +1,13 @@
+def __bytes__(self):
+     def tshift(self):
+         return self._default_to_pandas(lambda df: df.tshift)
+ 
+    _groups_cache = no_default
+
+    # TODO: since python 3.9:
+    # @cached_property
+     @property
+     def groups(self):
+        return self._index_grouped
+        if self._groups_cache is not no_default:
+            return copy.deepcopy(self._groups_cache)

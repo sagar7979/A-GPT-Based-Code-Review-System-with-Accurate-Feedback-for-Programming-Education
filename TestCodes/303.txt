@@ -1,0 +1,14 @@
+import org.apache.beam.sdk.transforms.DoFn;
+ import org.apache.beam.sdk.transforms.ParDo;
+ import org.apache.beam.sdk.util.UserCodeException;
+ import org.apache.beam.sdk.values.PCollection;
+import org.apache.beam.vendor.guava.v20_0.com.google.common.collect.ImmutableList;
+ import org.apache.hadoop.hive.metastore.api.NoSuchObjectException;
+import org.apache.hadoop.hive.ql.CommandNeedRetryException;
+import org.apache.hive.hcatalog.data.DefaultHCatRecord;
+ import org.apache.hive.hcatalog.data.HCatRecord;
+ import org.apache.hive.hcatalog.data.transfer.ReaderContext;
+import org.joda.time.Duration;
+ import org.junit.AfterClass;
+ import org.junit.BeforeClass;
+ import org.junit.ClassRule;

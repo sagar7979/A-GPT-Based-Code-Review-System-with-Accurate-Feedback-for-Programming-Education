@@ -1,0 +1,12 @@
+def to_csv(df, filename, name_function=None, compression=None, compute=True,
+                        num=df.npartitions, **(storage_options or {}))
+ 
+     to_csv_chunk = delayed(_write_csv, pure=False)
+    values = [to_csv_chunk(d, f, **kwargs)
+              for d, f in zip(df.to_delayed(), files)]
+
+    dfs = df.to_delayed()
+
+    # If we only want headers in the first file, turn headers off after the
+    # first partition
+    header_first_partition_only = kwargs.pop(

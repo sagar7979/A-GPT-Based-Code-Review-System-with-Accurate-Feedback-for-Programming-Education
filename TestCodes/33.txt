@@ -1,0 +1,5 @@
+def _matrix(self, options):
+             "Please Report this as a bug, and send in data file."
+ 
+     def _translate(self, options):
+        """Translates a Nexus file (PRIVATE).""""

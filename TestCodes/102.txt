@@ -1,0 +1,24 @@
+from .dictionary import DictInterface
+ from .grid import GridInterface
+ from .ndelement import NdElementInterface
+ 
+datatypes = ['array', 'dictionary', 'grid', 'ndelement']
+
+ try:
+     import pandas as pd # noqa (Availability import)
+     from .pandas import PandasInterface
+    datatypes = ['array', 'dataframe', 'dictionary', 'grid', 'ndelement']
+     DFColumns = PandasInterface
+ except ImportError:
+     pass
+ 
+try:
+    import iris # noqa (Availability import)
+    from .iris import CubeInterface
+    datatypes.append('cube')
+except ImportError:
+    pass
+
+ from ..dimension import Dimension
+ from ..element import Element
+ from ..spaces import HoloMap

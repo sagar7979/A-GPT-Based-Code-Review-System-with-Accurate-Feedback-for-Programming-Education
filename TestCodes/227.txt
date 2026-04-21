@@ -1,0 +1,35 @@
+ #!/usr/bin/env python
+ # -*- coding: utf-8 -*-
+ 
+import sys
+import argparse
+import urllib2
+import fcntl
+import atexit
+ import errno
+import time
+import subprocess
+import fcntl
+ import logging
+import datetime
+import optparse
+import os
+ import re
+
+
+DHCP_CONF_FILE = '' # put here path to your DHCP configuration file
+DHCP_SERVICE_NAME = '' # put here your DHCP service name
+LOG_FORMAT = '%(levelname)s\t%(asctime).19s %(filename)s:%(lineno)d\t%(message)s'
+import subprocess
+import sys
+import urllib2
+ 
+ 
+ class SimpleDHCPManager(object):
+    def __init__(self, ralph_url, ralph_api_username, ralph_api_key,
+                 log_path=None):
+        if ralph_url.endswith('/'):
+            self.ralph_url = ralph_url[:-1]
+    def __init__(self, api_url, api_username, api_key, dhcp_config, restart,
+            logger, **kwargs):
+        if api_url.endswith('/'):

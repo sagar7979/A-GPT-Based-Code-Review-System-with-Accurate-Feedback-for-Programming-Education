@@ -1,0 +1,24 @@
+class BaseDataContext(object):
+         os.path.expanduser("~/.great_expectations/great_expectations.conf"),
+         "/etc/great_expectations.conf",
+     ]
+
+    @classmethod
+    def validate_config(cls, project_config):
+        if isinstance(project_config, DataContextConfig):
+            return True
+        try:
+            dataContextConfigSchema.load(project_config)
+        except ValidationError:
+            raise
+        return True
+    # GE_EVALUATION_PARAMETER_STORE_NAME: str = "evaluation_parameter_store"
+ 
+     @usage_statistics_enabled_method(event_name="data_context.__init__",)
+    def __init__(self, project_config, context_root_dir=None, runtime_environment=None):
+    def __init__(
+        self,
+        project_config: Union[DataContextConfig, None] = None,
+        context_root_dir: str = None,
+        runtime_environment: dict = None,
+        usage_statistics_enabled: bool = False,

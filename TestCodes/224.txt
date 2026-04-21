@@ -1,0 +1,8 @@
+def draw_grid(self, axes=None, grid_spacing=15*u.deg):
+         -------
+         overlay: `~astropy.visualization.wcsaxes.coordinates_map.CoordinatesMap`
+             The wcsaxes coordinate overlay instance.
+
+        Notes
+        -----
+        Keyword arguments are passed onto the `sunpy.visualization.wcsaxes_compat.wcsaxes_heliographic_overlay` object.

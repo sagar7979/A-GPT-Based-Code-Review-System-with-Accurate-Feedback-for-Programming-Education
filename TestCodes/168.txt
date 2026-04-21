@@ -1,0 +1,23 @@
+def set_learning_phase(value):
+                          '0 or 1.')
+     _LEARNING_PHASE = value
+ 
+
+ # VARIABLE MANIPULATION
+ 
+def is_sparse(tensor):
+    return th_sparse_module and isinstance(tensor.type, th_sparse_module.SparseType)
+
+def to_dense(tensor):
+    if is_sparse(tensor):
+        return th_sparse_module.dense_from_sparse(tensor)
+    else:
+        return tensor
+
+ def variable(value, dtype=_FLOATX, name=None):
+     '''Instantiate a tensor variable.
+     '''
+    value = np.asarray(value, dtype=dtype)
+    return theano.shared(value=value, name=name, strict=False)
+    if hasattr(value, 'tocoo'):
+        return th_sparse_module.as_sparse_variable(value)

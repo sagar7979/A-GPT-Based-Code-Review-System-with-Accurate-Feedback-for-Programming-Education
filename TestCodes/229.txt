@@ -1,0 +1,6 @@
+def test_list_input(self):
+ class TestPairwiseLocal(unittest.TestCase):
+     """Test some simple local alignments."""
+ 
+    def setUp(self):
+        from Bio.Align import substitution_matrices

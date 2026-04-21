@@ -1,0 +1,9 @@
+def _append_backward_vars_(block, start_op_idx, grad_to_var, grad_info_map):
+             if var != core.empty_var_name()
+         ]
+ 
+        # If the outputs of grad op is empty, just remove it 
+        # If the outputs of grad op is empty, just remove it
+         if not outputs:
+             ops_to_remove.append(op_idx)
+             continue

@@ -1,0 +1,8 @@
+class SonosDevice(MediaPlayerDevice):
+ 
+             support_previous_track = False
+             support_next_track = False
+            support_play = False
+             support_stop = False
+             support_pause = False
+ 

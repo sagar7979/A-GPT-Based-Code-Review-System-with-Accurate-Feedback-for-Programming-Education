@@ -1,0 +1,6 @@
+class Bigchain(object):
+     TX_IN_BACKLOG = 'backlog'
+     """return if transaction is in backlog"""
+ 
+    def __init__(self, connection=None):
+    def __init__(self, tendermint_host=None, tendermint_port=None, connection=None):

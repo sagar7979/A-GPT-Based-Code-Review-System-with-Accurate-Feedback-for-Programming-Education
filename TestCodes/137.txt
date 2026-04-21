@@ -1,0 +1,41 @@
++# ---------------------------------------------------------------------------------------------
+# Copyright (c) Microsoft Corporation. All rights reserved.
+# Licensed under the MIT License. See License.txt in the project root for license information.
+# ---------------------------------------------------------------------------------------------
+
+try:
+    import urllib.parse as parse
+except ImportError:
+    import urlparse as parse # pylint: disable=import-error
+
+from enum import Enum
+
+
+class KeyVaultCollectionType(Enum):
+    keys = 'keys'
+    secrets = 'secrets'
+    certificates = 'certificates'
+    certificate_issuers = 'certificates/issuers'
+
+
+class KeyVaultId(object):
+    """ 
+    An identifier for an Azure Key Vault resource.
+    """
+
+    def __init__(self, collection, vault, name, version):
+        """
+        :param collection: The resource collection type.
+        :type collection: str
+        :param vault: The vault URI.
+        :type vault: str
+        :param name: The resource name.
+        :type name: str
+        :param version: The resource version.
+        :type version: str
+        """
+        self.vault = vault
+        self.name = name
+        self.version = version or ''
+        self.base_id = '{}/{}/{}'.format(vault, collection, name)
+        self.id = '{}/{}'.format(self.base_id, version) if version else self.base_id

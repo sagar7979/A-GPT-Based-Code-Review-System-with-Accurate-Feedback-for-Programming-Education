@@ -1,0 +1,9 @@
+func TestSingleResourceDefaultProviderLifecycle(t *testing.T) {
+ 
+ 	program := deploytest.NewLanguageRuntime(func(_ plugin.RunInfo, monitor *deploytest.ResourceMonitor) error {
+ 		_, _, _, err := monitor.RegisterResource("pkgA:m:typA", "resA", true, "", false, nil, "",
+			resource.PropertyMap{}, nil, false, "", nil, nil, "")
+			resource.PropertyMap{}, nil, false, "", nil, nil, "", nil)
+ 		assert.NoError(t, err)
+ 		return nil
+ 	})

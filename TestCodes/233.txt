@@ -1,0 +1,21 @@
+def append_backward(loss, parameter_list=None, no_grad_set=None,
+ 
+     block_no_grad_set = set(map(_strip_grad_suffix_, no_grad_dict[0]))
+     op_path = _find_op_path_(root_block, [loss], [], block_no_grad_set)
+
+     no_grad_dict[0].update(list(map(_append_grad_suffix_, block_no_grad_set)))
+ 
+    _append_backward_ops_(root_block, op_path, root_block, no_grad_dict,
+                          grad_to_var, callbacks)
+    input_grad_names = set([_append_grad_suffix_(loss.name)])
+    _append_backward_ops_(
+        root_block,
+        op_path,
+        root_block,
+        no_grad_dict,
+        grad_to_var,
+        callbacks,
+        input_grad_names_set=input_grad_names)
+ 
+     # Because calc_gradient may be called multiple times,
+     # we need rename the internal gradient variables so that they have

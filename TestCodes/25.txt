@@ -1,0 +1,8 @@
+def deformable_conv(input,
+                     im2col_step=None,
+                     param_attr=None,
+                     bias_attr=None,
+                    modulated=True,
+                     name=None):
+     """
+     **Deformable Convolution Layer**

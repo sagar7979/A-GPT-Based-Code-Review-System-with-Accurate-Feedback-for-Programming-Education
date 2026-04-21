@@ -1,0 +1,6 @@
+def save_model(
+     artifacts=None,
+     signature: ModelSignature = None,
+     input_example: ModelInputExample = None,
+    **kwargs
+    **kwargs,

@@ -1,0 +1,14 @@
+async def get_rules(
+         """
+         state_group = context.state_group
+ 
+        if state_group and self.state_group == state_group:
+        if state_group and self.data.state_group == state_group:
+             logger.debug("Using cached rules for %r", self.room_id)
+             self.room_push_rule_cache_metrics.inc_hits()
+            return self.rules_by_user
+            return self.data.rules_by_user
+ 
+        with (await self.linearizer.queue(())):
+            if state_group and self.state_group == state_group:
+        with (await self.linearizer.queue(event.room_id)):

@@ -1,0 +1,27 @@
+DSMR version the Entities for this component are create during bootstrap.
+ Another loop (DSMR class) is setup which reads the telegram queue,
+ stores/caches the latest telegram and notifies the Entities that the telegram
+ has been updated.
+
+ """
+ import asyncio
+ from datetime import timedelta
+from functools import partial
+ import logging
+ 
+ from homeassistant.components.sensor import PLATFORM_SCHEMA
+ from homeassistant.const import (
+    CONF_PORT, EVENT_HOMEASSISTANT_STOP, STATE_UNKNOWN)
+    CONF_HOST, CONF_PORT, EVENT_HOMEASSISTANT_STOP, STATE_UNKNOWN)
+from homeassistant.core import CoreState
+ import homeassistant.helpers.config_validation as cv
+ from homeassistant.helpers.entity import Entity
+ import voluptuous as vol
+ 
+ _LOGGER = logging.getLogger(__name__)
+ 
+REQUIREMENTS = ['dsmr_parser==0.4']
+REQUIREMENTS = ['dsmr_parser==0.6']
+ 
+ CONF_DSMR_VERSION = 'dsmr_version'
+ 

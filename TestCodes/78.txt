@@ -1,0 +1,9 @@
+class GitFetchStrategy(VCSFetchStrategy):
+ 
+     @property
+     def cachable(self):
+        return bool(self.commit or self.tag)
+        return self._cache_enabled and bool(self.commit or self.tag)
+ 
+     def source_id(self):
+         return self.commit or self.tag

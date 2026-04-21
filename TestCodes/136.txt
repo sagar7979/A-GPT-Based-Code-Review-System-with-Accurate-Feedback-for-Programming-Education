@@ -1,0 +1,17 @@
+def refresh_session(host_id: str) -> Dict:
+     return response
+ 
+ 
+def run_batch_read_cmd(host_ids: list, command_type: str, full_command: str) -> Dict:
+def batch_refresh_session(batch_id: str) -> None:
+    """
+        Batch refresh a RTR session on multiple hosts.
+        :param batch_id:  Batch ID to execute the command on.
+    """
+    demisto.debug('Starting session refresh')
+    endpoint_url = '/real-time-response/combined/batch-refresh-session/v1'
+
+    body = json.dumps({
+        'batch_id': batch_id
+    })
+    http_request('POST', endpoint_url, data=body)

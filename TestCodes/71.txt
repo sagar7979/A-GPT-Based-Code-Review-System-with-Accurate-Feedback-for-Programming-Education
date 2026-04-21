@@ -1,0 +1,9 @@
+public class ParquetIO {
+ 
+       abstract Builder setAvroDataModel(GenericData model);
+ 
+      abstract Builder setSplit(Boolean split);
+
+       abstract ReadFiles build();
+     }
+ 

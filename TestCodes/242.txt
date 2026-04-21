@@ -1,0 +1,11 @@
+class Gcc(AutotoolsPackage):
+         if 'isl' in spec:
+             options.append('--with-isl={0}'.format(spec['isl'].prefix))
+ 
+        # macOS
+        if sys.platform == 'darwin':
+            options.append('--with-build-config=bootstrap-debug')
+
+         # nvptx-none offloading for host compiler
+         if spec.satisfies('+nvptx'):
+             options.extend(['--enable-offload-targets=nvptx-none',

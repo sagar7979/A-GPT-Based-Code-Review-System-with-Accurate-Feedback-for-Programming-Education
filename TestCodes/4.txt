@@ -1,0 +1,36 @@
+def _configure_logging(loglevel):
+     level = LOGLEVELS.setdefault(loglevel, 'info')
+     log_util.set_logger_level(level)
+ 
+def _create_api_map():
+    """Create a map of GCP APIs.
+
+    These will be re-usable so that the rate-limiter can apply across
+    different pipelines.
+
+    Returns:
+        Dictionary of GCP APIs.
+    """
+    try:
+        return {
+            'admin_api': admin_directory.AdminDirectoryClient(),
+            'bigquery_api': bigquery.BigQueryClient(),
+            'cloudsql_api': cloudsql.CloudsqlClient(),
+            'compute_api': compute.ComputeClient(),
+            'compute_beta_api': compute.ComputeClient(version='beta'),
+            'crm_api': crm.CloudResourceManagerClient(),
+            'crm_v2beta1_api': crm.CloudResourceManagerClient(
+                version='v2beta1'),
+            'gcs_api': gcs.StorageClient(),
+        }
+    # A lot of potential errors can be thrown by different APIs.
+    # So, handle generically.
+    # TODO: Replace this generic except by handling specific exceptions from
+    # lower levels and then handle here.
+    except:  # pylint: disable=bare-except
+        LOGGER.error('Error creating the API map.\n%s', sys.exc_info()[0])
+        sys.exit()
+
+ def _create_dao_map():
+     """Create a map of DAOs.
+ 

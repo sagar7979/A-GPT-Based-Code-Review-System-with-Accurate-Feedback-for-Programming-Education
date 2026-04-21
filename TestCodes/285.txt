@@ -1,0 +1,9 @@
+class EC2Connection(AWSQueryConnection):
+             params['AutoEnableIO.Value'] = new_value
+         return self.get_status('ModifyVolumeAttribute', params, verb='POST')
+ 
+    def create_volume(self, size, zone, snapshot=None,
+    def create_volume(self, size, zone = None, snapshot=None,
+                       volume_type=None, iops=None):
+         """
+         Create a new EBS Volume.

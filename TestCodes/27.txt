@@ -1,0 +1,4 @@
+ napoleon_google_docstring = False
+ 
+ # -- Options for the edit_on_github extension ----------------------------------------
+extensions.remove('astropy_helpers.extern.numpydoc')

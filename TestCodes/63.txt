@@ -1,0 +1,5 @@
+def run_job_flow(self):
+                 ig["instance_count"] = int(ig["instance_count"])
+                 # Adding support to EbsConfiguration
+                 self._parse_ebs_configuration(ig)
+                # Adding support for auto_scaling_policy

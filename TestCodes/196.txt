@@ -1,0 +1,33 @@
+class GTFSDepartureSensor(Entity):
+         with self.lock:
+             self._departure = get_next_departure(self._pygtfs, self.origin,
+                                                  self.destination)
+            self._state = self._departure["minutes_until_departure"]
+            self._state = self._departure['minutes_until_departure']
+ 
+            origin_station = self._departure["origin_station"]
+            destination_station = self._departure["destination_station"]
+            origin_stop_time = self._departure["origin_stop_time"]
+            destination_stop_time = self._departure["destination_stop_time"]
+            agency = self._departure["agency"]
+            route = self._departure["route"]
+            trip = self._departure["trip"]
+            origin_station = self._departure['origin_station']
+            destination_station = self._departure['destination_station']
+            origin_stop_time = self._departure['origin_stop_time']
+            destination_stop_time = self._departure['destination_stop_time']
+            agency = self._departure['agency']
+            route = self._departure['route']
+            trip = self._departure['trip']
+ 
+            name = "{} {} to {} next departure"
+            name = '{} {} to {} next departure'
+             self._name = name.format(agency.agency_name,
+                                      origin_station.stop_id,
+                                      destination_station.stop_id)
+ 
+             # Build attributes
+
+             self._attributes = {}
+ 
+             def dict_for_table(resource):

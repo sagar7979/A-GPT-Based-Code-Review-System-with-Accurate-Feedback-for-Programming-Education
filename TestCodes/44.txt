@@ -1,0 +1,13 @@
+def log_loss(input, label, epsilon=1e-4, name=None):
+     """
+     helper = LayerHelper('log_loss', **locals())
+ 
+    if name is None:
+        loss = helper.create_variable_for_type_inference(dtype=input.dtype)
+    else:
+        loss = helper.create_variable(
+            name=name, dtype=input.dtype, persistable=False)
+    loss = helper.create_variable_for_type_inference(dtype=input.dtype)
+ 
+     helper.append_op(
+         type='log_loss',

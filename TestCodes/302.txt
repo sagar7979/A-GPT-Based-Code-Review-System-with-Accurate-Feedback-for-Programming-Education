@@ -1,0 +1,10 @@
+def get_user_id_from_username(username):
+ def get_user_settings_from_username(username):
+     """Gets the user settings for a given username.
+ 
+    Returns None if the user is not found.
+    Args:
+        username: str. Identifiable username to display in the UI.
+
+    Returns:
+        A UserSettingsModel instance based on given username.

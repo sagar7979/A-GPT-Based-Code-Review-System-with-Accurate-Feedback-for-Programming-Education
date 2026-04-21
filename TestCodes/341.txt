@@ -1,0 +1,7 @@
+async def _write_step_inputs(self, step_id: StepID,
+             self._put(self._key_step_function_body(step_id), inputs.func_body),
+             self._put(self._key_step_args(step_id), args_obj)
+         ]
+        if inputs.name is not None:
+            save_tasks.append(
+                self._put(self._key_step_name(inputs.name), step_id))

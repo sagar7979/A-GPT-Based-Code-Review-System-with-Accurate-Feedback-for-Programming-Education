@@ -1,0 +1,17 @@
+public class UserVmManagerImpl extends ManagerBase implements UserVmManager, Vir
+     @Override
+     public ConfigKey<?>[] getConfigKeys() {
+         return new ConfigKey<?>[] {EnableDynamicallyScaleVm, AllowUserExpungeRecoverVm, VmIpFetchWaitInterval, VmIpFetchTrialMax, VmIpFetchThreadPoolMax,
+            VmIpFetchTaskWorkers, AllowDeployVmIfGivenHostFails, EnableAdditionalVmConfig};
+            VmIpFetchTaskWorkers, AllowDeployVmIfGivenHostFails, EnableAdditionalVmConfig, DisplayVMOVFProperties};
+     }
+ 
+     @Override
+     public String getVmUserData(long vmId) {
+         UserVmVO vm = _vmDao.findById(vmId);
+         if (vm == null) {
+            throw new InvalidParameterValueException("Unable to find virual machine with id " + vmId);
+            throw new InvalidParameterValueException("Unable to find virtual machine with id " + vmId);
+         }
+ 
+         _accountMgr.checkAccess(CallContext.current().getCallingAccount(), null, true, vm);

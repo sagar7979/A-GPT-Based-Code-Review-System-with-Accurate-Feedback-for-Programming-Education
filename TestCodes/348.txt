@@ -1,0 +1,9 @@
+def sequence_pool(input, pool_type, **kwargs):
+ 
+         .. code-block:: python
+ 
+             x = fluid.layers.data(name='x', shape=[7, 1], 
+             x = fluid.layers.data(name='x', shape=[7, 1],
+                               dtype='float32', lod_level=1)
+              avg_x = fluid.layers.sequence_pool(input=x, pool_type='average')
+              sum_x = fluid.layers.sequence_pool(input=x, pool_type='sum')

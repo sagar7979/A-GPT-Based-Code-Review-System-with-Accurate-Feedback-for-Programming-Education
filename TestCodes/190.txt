@@ -1,0 +1,10 @@
+public class NetworkServiceImpl extends ManagerBase implements  NetworkService {
+ 
+         // Don't allow to restart network if it's not in Implemented/Setup state
+         if (!(network.getState() == Network.State.Implemented || network.getState() == Network.State.Setup)) {
+            throw new InvalidParameterValueException("Network is not in the right state to be restarted. Correct states are: " + Network.State.Implemented + ", "
+                    + Network.State.Setup);
+            throw new InvalidParameterValueException("Network is not in the right state to be restarted. Correct states are: " + Network.State.Implemented + ", " + Network.State.Setup);
+         }
+ 
+         if (network.getBroadcastDomainType() == BroadcastDomainType.Lswitch) {

@@ -1,0 +1,31 @@
+def save_dataframe_metadata_to_HDFS(metadata):
+         current_app.logger.error(str(err), exc_info=True)
+         sys.exit(-1)
+ 
+def convert_date_to_datetime_object(d):
+    """ Convert passed string to datetime object.
+
+        Args:
+            d (str): Date of type string.
+
+        Returns:
+            date (datetime): Date of type datetime.
+    """
+    year = int(d.split('-')[0])
+
+    if year < 2004:
+        raise ValueError('year must be greater than 2004')
+
+    month = int(d.split('-')[1])
+    day = int(d.split('-')[2])
+
+    try:
+        date = datetime(year, month, day)
+        return date
+    except ValueError as err:
+        current_app.logger.error('Invalid date: {}'.format(str(err)), exc_info=True)
+        sys.exit(-1)
+
+ def get_dates_to_train_data():
+     """ Get window to fetch listens to train data.
+ 

@@ -1,0 +1,9 @@
+class TorchAgent(Agent):
+                 return decay_factor / np.sqrt(max(1, step))
+ 
+             self.scheduler = optim.lr_scheduler.LambdaLR(
+                self.optimizer,
+                optimizer,
+                 _invsqrt_lr,
+             )
+         else:

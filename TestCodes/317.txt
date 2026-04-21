@@ -1,0 +1,45 @@
+def setup_platform(hass, config, add_devices, discovery_info=None):
+             SolarSensor(hass, 'Solar_average_produced', 'kWh'),
+             SolarSensor(hass, 'Solar_meter_reading_low_produced', 'kWh'),
+             SolarSensor(hass, 'Solar_meter_reading_produced', 'kWh'),
+            SolarSensor(hass, 'Solar_daily_cost_produced', 'Euro')
+            SolarSensor(hass, 'Solar_daily_cost_produced', 'Euro'),
+         ])
+ 
+     for smokedetector in _toon_main.toon.smokedetectors:
+         sensor_items.append(
+            FibaroSmokeDetector(hass,
+                                '{}_smoke_detector'.format(smokedetector.name),
+                                smokedetector.device_uuid,
+                                'alarm-bell',
+                                '%'))
+            FibaroSmokeDetector(
+                hass, '{}_smoke_detector'.format(smokedetector.name),
+                smokedetector.device_uuid, 'alarm-bell', '%')
+        )
+ 
+     add_devices(sensor_items)
+ 
+ 
+ class ToonSensor(Entity):
+    """Representation of a sensor."""
+    """Representation of a Toon sensor."""
+ 
+     def __init__(self, hass, name, icon, unit_of_measurement):
+        """Initialize the sensor."""
+        """Initialize the Toon sensor."""
+         self._name = name
+         self._state = None
+        self._icon = "mdi:" + icon
+        self._icon = 'mdi:{}'.format(icon)
+         self._unit_of_measurement = unit_of_measurement
+         self.thermos = hass.data[toon_main.TOON_HANDLE]
+ 
+    @property
+    def should_poll(self):
+        """Polling required."""
+        return True
+
+     @property
+     def name(self):
+         """Return the name of the sensor."""

@@ -1,0 +1,17 @@
+class ComputeFirewallAPI(object):
+             rule['name'], project, json.dumps(rule))
+         if self._dry_run:
+             return self._create_dry_run_response(rule['name'])
+        return self.gce_service.firewalls().insert(
+            body=rule, project=project).execute()
+        request = self.gce_service.firewalls().insert(
+            body=rule, project=project)
+        return self._execute(request)
+ 
+    @retry(
+        retry_on_exception=http_retry,
+        wait_exponential_multiplier=1000,
+        stop_max_attempt_number=4)
+     def update_firewall_rule(self, project, rule):
+         """Update a firewall rule.
+ 

@@ -1,0 +1,13 @@
+PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend({
+ 
+ def get_scanner(hass, config):
+     """Validate the configuration and return a TP-Link scanner."""
+    for cls in [Tplink5DeviceScanner, Tplink4DeviceScanner,
+                Tplink3DeviceScanner, Tplink2DeviceScanner,
+                TplinkDeviceScanner]:
+    for cls in [TplinkEAPControllerDeviceScanner, Tplink5DeviceScanner,
+                Tplink4DeviceScanner, Tplink3DeviceScanner,
+                Tplink2DeviceScanner, TplinkDeviceScanner]:
+         scanner = cls(config[DOMAIN])
+         if scanner.success_init:
+             return scanner

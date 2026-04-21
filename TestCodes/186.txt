@@ -1,0 +1,5 @@
+def setup(config_options: List[str]) -> SynapseHomeServer:
+         # generating config files and shouldn't try to continue.
+         sys.exit(0)
+ 
+    if config.worker:

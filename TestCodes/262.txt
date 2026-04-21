@@ -1,0 +1,2 @@
+def register_group_plugins(map):
+                 is_organization = group_controller == 'organization'

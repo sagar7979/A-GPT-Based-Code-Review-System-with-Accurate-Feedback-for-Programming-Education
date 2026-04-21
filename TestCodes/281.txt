@@ -1,0 +1,6 @@
+def convert_function_input(input):
+       `In`(r, name=name, value=val, update=up, autoname=True)
+ 
+     """
+    if isinstance(input, (SymbolicInput, SymbolicInputKit)):
+    if isinstance(input, (SymbolicInput)):

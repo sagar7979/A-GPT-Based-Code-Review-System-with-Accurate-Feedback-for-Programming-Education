@@ -1,0 +1,8 @@
+def test_cc_deps():
+         check_args(
+             cc, ['-c'] + test_args,
+             [real_cc] +
+            target_args +
+             test_include_paths +
+             ['-Ixinc',
+              '-Iyinc',

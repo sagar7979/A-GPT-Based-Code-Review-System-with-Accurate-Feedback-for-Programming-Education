@@ -1,0 +1,21 @@
+class LearnerIncompleteActivityHandler(base.BaseHandler):
+     the user.
+     """
+ 
+    URL_PATH_ARGS_SCHEMAS = {
+        'activity_type': {
+            'schema': {
+                'type': 'basestring',
+                'choices': [
+                    constants.ACTIVITY_TYPE_EXPLORATION,
+                    constants.ACTIVITY_TYPE_COLLECTION,
+                    constants.ACTIVITY_TYPE_STORY,
+                    constants.ACTIVITY_TYPE_LEARN_TOPIC
+                ]
+            }
+        },
+        'activity_id': {
+            'schema': {
+                'type': 'basestring'
+            }
+        }

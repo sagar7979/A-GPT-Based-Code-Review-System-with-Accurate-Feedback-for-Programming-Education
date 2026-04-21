@@ -1,0 +1,12 @@
+public class PubsubUnboundedSource<T> extends PTransform<PBegin, PCollection<T>>
+     /**
+      * Construct a reader.
+      */
+    public PubsubReader(PubsubOptions options, PubsubSource<T> outer)
+    public PubsubReader(PubsubOptions options, PubsubSource<T> outer, SubscriptionPath subscription)
+         throws IOException, GeneralSecurityException {
+       this.outer = outer;
+      this.subscription = subscription;
+       pubsubClient =
+           outer.outer.pubsubFactory.newClient(outer.outer.timestampLabel, outer.outer.idLabel,
+                                               options);

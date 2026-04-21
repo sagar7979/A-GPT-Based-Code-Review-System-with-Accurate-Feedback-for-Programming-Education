@@ -1,0 +1,14 @@
+ # coding: utf-8
+ from __future__ import unicode_literals
+ 
+import re
+import itertools
+
+ from .common import InfoExtractor
+ from ..utils import urlencode_postdata
+ 
+import re
+
+ 
+ class TwitCastingIE(InfoExtractor):
+     _VALID_URL = r'https?://(?:[^/]+\.)?twitcasting\.tv/(?P<uploader_id>[^/]+)/movie/(?P<id>\d+)'

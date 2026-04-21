@@ -1,0 +1,10 @@
+async def send_messages(self, message):
+             pass
+         if isinstance(message, BatchMessage) and len(message) == 0:  # pylint: disable=len-as-condition
+             raise ValueError("A BatchMessage or list of Message must have at least one Message")
+        if not isinstance(message, BatchMessage):
+            if not isinstance(message, Message):
+                raise TypeError("Can only send azure.servicebus.<BatchMessage,Message> or lists of Messages.")
+            # This allows resending an already sent message; not needed for batch.  Perhaps should be in uamqp?
+            message.message.state = MessageState.WaitingToBeSent
+            message.message._response = None # pylint: disable=protected-access

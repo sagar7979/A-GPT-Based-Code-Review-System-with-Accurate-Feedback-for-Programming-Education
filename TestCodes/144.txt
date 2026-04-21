@@ -1,0 +1,9 @@
+def end_episode(self, episode_id, observation):
+             "episode_id": episode_id,
+         })
+ 
+    @PublicAPI
+    def update_policy_weights(self):
+        """Query the server for new policy weights, if local inference is enabled.
+        """
+        self._update_local_policy()

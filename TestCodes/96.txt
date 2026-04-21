@@ -1,0 +1,5 @@
+def main():
+         params = {
+             'objective': 'multi:softprob',
+             'num_class': 3,
+            'learning_rate': args.eta,

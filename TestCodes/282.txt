@@ -1,0 +1,6 @@
+def run(self):
+                     'Graphviz directive cannot have both content and '
+                     'a filename argument', line=self.lineno)]
+             env = self.state.document.settings.env
+            rel_filename, filename = env.relfn2path(self.arguments[0])
+            argument = get_image_filename_for_locale(self.arguments[0], env)

@@ -1,0 +1,7 @@
+class MetadataServerHttpError(Error):
+ class NoDataError(Error):
+     """An error for no data when data is expected."""
+     pass
+
+
+class InvalidInputError(Exception):

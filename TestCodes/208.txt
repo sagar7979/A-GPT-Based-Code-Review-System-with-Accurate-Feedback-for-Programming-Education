@@ -1,0 +1,17 @@
+def is_retryable_exception(e):
+         bool: True for exceptions to retry. False otherwise.
+     """
+     return isinstance(e, RETRYABLE_EXCEPTIONS)
+
+
+def is_retryable_exception_cv(e):
+    """Whether exception should be retried for Config Validator communications.
+
+    Args:
+        e (Exception): Exception object.
+
+    Returns:
+        bool: True for exceptions to retry. False otherwise.
+    """
+
+    return isinstance(e, RETRYABLE_CVEXCEPTIONS)
